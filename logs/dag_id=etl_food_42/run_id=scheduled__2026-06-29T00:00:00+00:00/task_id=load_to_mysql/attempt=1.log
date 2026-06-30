@@ -1,0 +1,141 @@
+[2026-06-30T12:44:51.386+0000] {local_task_job_runner.py:120} INFO - ::group::Pre task execution logs
+[2026-06-30T12:44:51.441+0000] {taskinstance.py:2073} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: etl_food_42.load_to_mysql scheduled__2026-06-29T00:00:00+00:00 [queued]>
+[2026-06-30T12:44:51.450+0000] {taskinstance.py:2073} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: etl_food_42.load_to_mysql scheduled__2026-06-29T00:00:00+00:00 [queued]>
+[2026-06-30T12:44:51.450+0000] {taskinstance.py:2303} INFO - Starting attempt 1 of 2
+[2026-06-30T12:44:51.466+0000] {taskinstance.py:2327} INFO - Executing <Task(PythonOperator): load_to_mysql> on 2026-06-29 00:00:00+00:00
+[2026-06-30T12:44:51.473+0000] {warnings.py:110} WARNING - /home/***/.local/lib/python3.12/site-packages/***/task/task_runner/standard_task_runner.py:61: DeprecationWarning: This process (pid=1128) is multi-threaded, use of fork() may lead to deadlocks in the child.
+  pid = os.fork()
+
+[2026-06-30T12:44:51.474+0000] {standard_task_runner.py:63} INFO - Started process 1132 to run task
+[2026-06-30T12:44:51.475+0000] {standard_task_runner.py:90} INFO - Running: ['***', 'tasks', 'run', 'etl_food_42', 'load_to_mysql', 'scheduled__2026-06-29T00:00:00+00:00', '--job-id', '58', '--raw', '--subdir', 'DAGS_FOLDER/etl_food_42.py', '--cfg-path', '/tmp/tmpf_qsjhov']
+[2026-06-30T12:44:51.477+0000] {standard_task_runner.py:91} INFO - Job 58: Subtask load_to_mysql
+[2026-06-30T12:44:51.611+0000] {task_command.py:426} INFO - Running <TaskInstance: etl_food_42.load_to_mysql scheduled__2026-06-29T00:00:00+00:00 [running]> on host 7fad74dde5ec
+[2026-06-30T12:44:51.821+0000] {taskinstance.py:2644} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='roll_42' AIRFLOW_CTX_DAG_ID='etl_food_42' AIRFLOW_CTX_TASK_ID='load_to_mysql' AIRFLOW_CTX_EXECUTION_DATE='2026-06-29T00:00:00+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='scheduled__2026-06-29T00:00:00+00:00'
+[2026-06-30T12:44:51.823+0000] {taskinstance.py:430} INFO - ::endgroup::
+[2026-06-30T12:44:51.950+0000] {taskinstance.py:441} INFO - ::group::Post task execution logs
+[2026-06-30T12:44:51.989+0000] {taskinstance.py:2890} ERROR - Task failed with exception
+Traceback (most recent call last):
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/models/taskinstance.py", line 465, in _execute_task
+    result = _execute_callable(context=context, **execute_callable_kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/models/taskinstance.py", line 432, in _execute_callable
+    return execute_callable(context=context, **execute_callable_kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/models/baseoperator.py", line 400, in wrapper
+    return func(self, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/operators/python.py", line 235, in execute
+    return_value = self.execute_callable()
+                   ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/operators/python.py", line 252, in execute_callable
+    return self.python_callable(*self.op_args, **self.op_kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/airflow/dags/etl_food_42.py", line 128, in load_to_mysql
+    conn = hook.get_conn()
+           ^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/providers/mysql/hooks/mysql.py", line 187, in get_conn
+    conn = self.connection or self.get_connection(getattr(self, self.conn_name_attr))
+                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/hooks/base.py", line 83, in get_connection
+    conn = Connection.get_connection_from_secrets(conn_id)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/models/connection.py", line 519, in get_connection_from_secrets
+    raise AirflowNotFoundException(f"The conn_id `{conn_id}` isn't defined")
+airflow.exceptions.AirflowNotFoundException: The conn_id `mysql_default` isn't defined
+[2026-06-30T12:44:51.996+0000] {taskinstance.py:1205} INFO - Marking task as UP_FOR_RETRY. dag_id=etl_food_42, task_id=load_to_mysql, execution_date=20260629T000000, start_date=20260630T124451, end_date=20260630T124451
+[2026-06-30T12:44:52.011+0000] {standard_task_runner.py:110} ERROR - Failed to execute job 58 for task load_to_mysql (The conn_id `mysql_default` isn't defined; 1132)
+[2026-06-30T12:44:52.048+0000] {local_task_job_runner.py:240} INFO - Task exited with return code 1
+[2026-06-30T12:44:52.101+0000] {taskinstance.py:3482} INFO - 0 downstream tasks scheduled from follow-on schedule check
+[2026-06-30T12:44:52.104+0000] {local_task_job_runner.py:222} INFO - ::endgroup::
+[2026-06-30T16:49:38.065+0000] {local_task_job_runner.py:120} INFO - ::group::Pre task execution logs
+[2026-06-30T16:49:38.169+0000] {taskinstance.py:2073} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: etl_food_42.load_to_mysql scheduled__2026-06-29T00:00:00+00:00 [queued]>
+[2026-06-30T16:49:38.187+0000] {taskinstance.py:2073} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: etl_food_42.load_to_mysql scheduled__2026-06-29T00:00:00+00:00 [queued]>
+[2026-06-30T16:49:38.187+0000] {taskinstance.py:2303} INFO - Starting attempt 1 of 2
+[2026-06-30T16:49:38.212+0000] {taskinstance.py:2327} INFO - Executing <Task(PythonOperator): load_to_mysql> on 2026-06-29 00:00:00+00:00
+[2026-06-30T16:49:38.224+0000] {warnings.py:110} WARNING - /home/***/.local/lib/python3.12/site-packages/***/task/task_runner/standard_task_runner.py:61: DeprecationWarning: This process (pid=185) is multi-threaded, use of fork() may lead to deadlocks in the child.
+  pid = os.fork()
+
+[2026-06-30T16:49:38.225+0000] {standard_task_runner.py:63} INFO - Started process 189 to run task
+[2026-06-30T16:49:38.226+0000] {standard_task_runner.py:90} INFO - Running: ['***', 'tasks', 'run', 'etl_food_42', 'load_to_mysql', 'scheduled__2026-06-29T00:00:00+00:00', '--job-id', '10', '--raw', '--subdir', 'DAGS_FOLDER/etl_food_42.py', '--cfg-path', '/tmp/tmp9xvpskhy']
+[2026-06-30T16:49:38.230+0000] {standard_task_runner.py:91} INFO - Job 10: Subtask load_to_mysql
+[2026-06-30T16:49:38.490+0000] {task_command.py:426} INFO - Running <TaskInstance: etl_food_42.load_to_mysql scheduled__2026-06-29T00:00:00+00:00 [running]> on host e649e1f8bb0a
+[2026-06-30T16:49:38.815+0000] {taskinstance.py:2644} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='roll_42' AIRFLOW_CTX_DAG_ID='etl_food_42' AIRFLOW_CTX_TASK_ID='load_to_mysql' AIRFLOW_CTX_EXECUTION_DATE='2026-06-29T00:00:00+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='scheduled__2026-06-29T00:00:00+00:00'
+[2026-06-30T16:49:38.818+0000] {taskinstance.py:430} INFO - ::endgroup::
+[2026-06-30T16:49:39.023+0000] {base.py:84} INFO - Using connection ID 'mysql_default' for task execution.
+[2026-06-30T16:49:39.028+0000] {taskinstance.py:441} INFO - ::group::Post task execution logs
+[2026-06-30T16:49:39.028+0000] {taskinstance.py:2890} ERROR - Task failed with exception
+Traceback (most recent call last):
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/models/taskinstance.py", line 465, in _execute_task
+    result = _execute_callable(context=context, **execute_callable_kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/models/taskinstance.py", line 432, in _execute_callable
+    return execute_callable(context=context, **execute_callable_kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/models/baseoperator.py", line 400, in wrapper
+    return func(self, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/operators/python.py", line 235, in execute
+    return_value = self.execute_callable()
+                   ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/operators/python.py", line 252, in execute_callable
+    return self.python_callable(*self.op_args, **self.op_kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/airflow/dags/etl_food_42.py", line 131, in load_to_mysql
+    cursor.execute("CREATE DATABASE IF NOT EXISTS raw")
+  File "/home/airflow/.local/lib/python3.12/site-packages/MySQLdb/cursors.py", line 179, in execute
+    res = self._query(mogrified_query)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/MySQLdb/cursors.py", line 330, in _query
+    db.query(q)
+  File "/home/airflow/.local/lib/python3.12/site-packages/MySQLdb/connections.py", line 261, in query
+    _mysql.connection.query(self, query)
+MySQLdb.OperationalError: (1044, "Access denied for user '***'@'%' to database 'raw'")
+[2026-06-30T16:49:39.070+0000] {taskinstance.py:1205} INFO - Marking task as UP_FOR_RETRY. dag_id=etl_food_42, task_id=load_to_mysql, execution_date=20260629T000000, start_date=20260630T164938, end_date=20260630T164939
+[2026-06-30T16:49:39.089+0000] {standard_task_runner.py:110} ERROR - Failed to execute job 10 for task load_to_mysql ((1044, "Access denied for user '***'@'%' to database 'raw'"); 189)
+[2026-06-30T16:49:39.122+0000] {local_task_job_runner.py:240} INFO - Task exited with return code 1
+[2026-06-30T16:49:39.207+0000] {taskinstance.py:3482} INFO - 0 downstream tasks scheduled from follow-on schedule check
+[2026-06-30T16:49:39.211+0000] {local_task_job_runner.py:222} INFO - ::endgroup::
+[2026-06-30T16:57:04.231+0000] {local_task_job_runner.py:120} INFO - ::group::Pre task execution logs
+[2026-06-30T16:57:04.296+0000] {taskinstance.py:2073} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: etl_food_42.load_to_mysql scheduled__2026-06-29T00:00:00+00:00 [queued]>
+[2026-06-30T16:57:04.308+0000] {taskinstance.py:2073} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: etl_food_42.load_to_mysql scheduled__2026-06-29T00:00:00+00:00 [queued]>
+[2026-06-30T16:57:04.308+0000] {taskinstance.py:2303} INFO - Starting attempt 1 of 2
+[2026-06-30T16:57:04.330+0000] {taskinstance.py:2327} INFO - Executing <Task(PythonOperator): load_to_mysql> on 2026-06-29 00:00:00+00:00
+[2026-06-30T16:57:04.343+0000] {warnings.py:110} WARNING - /home/***/.local/lib/python3.12/site-packages/***/task/task_runner/standard_task_runner.py:61: DeprecationWarning: This process (pid=305) is multi-threaded, use of fork() may lead to deadlocks in the child.
+  pid = os.fork()
+
+[2026-06-30T16:57:04.344+0000] {standard_task_runner.py:63} INFO - Started process 310 to run task
+[2026-06-30T16:57:04.344+0000] {standard_task_runner.py:90} INFO - Running: ['***', 'tasks', 'run', 'etl_food_42', 'load_to_mysql', 'scheduled__2026-06-29T00:00:00+00:00', '--job-id', '20', '--raw', '--subdir', 'DAGS_FOLDER/etl_food_42.py', '--cfg-path', '/tmp/tmpd5_dr904']
+[2026-06-30T16:57:04.346+0000] {standard_task_runner.py:91} INFO - Job 20: Subtask load_to_mysql
+[2026-06-30T16:57:04.571+0000] {task_command.py:426} INFO - Running <TaskInstance: etl_food_42.load_to_mysql scheduled__2026-06-29T00:00:00+00:00 [running]> on host e649e1f8bb0a
+[2026-06-30T16:57:04.913+0000] {taskinstance.py:2644} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='roll_42' AIRFLOW_CTX_DAG_ID='etl_food_42' AIRFLOW_CTX_TASK_ID='load_to_mysql' AIRFLOW_CTX_EXECUTION_DATE='2026-06-29T00:00:00+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='scheduled__2026-06-29T00:00:00+00:00'
+[2026-06-30T16:57:04.915+0000] {taskinstance.py:430} INFO - ::endgroup::
+[2026-06-30T16:57:05.150+0000] {base.py:84} INFO - Using connection ID 'mysql_default' for task execution.
+[2026-06-30T16:57:05.311+0000] {etl_food_42.py:219} INFO - Loaded 25 rows to staging and 20 rows to reporting
+[2026-06-30T16:57:05.313+0000] {python.py:237} INFO - Done. Returned value was: Loaded 25 rows
+[2026-06-30T16:57:05.314+0000] {taskinstance.py:441} INFO - ::group::Post task execution logs
+[2026-06-30T16:57:05.447+0000] {taskinstance.py:1205} INFO - Marking task as SUCCESS. dag_id=etl_food_42, task_id=load_to_mysql, execution_date=20260629T000000, start_date=20260630T165704, end_date=20260630T165705
+[2026-06-30T16:57:05.521+0000] {local_task_job_runner.py:240} INFO - Task exited with return code 0
+[2026-06-30T16:57:05.582+0000] {taskinstance.py:3482} INFO - 1 downstream tasks scheduled from follow-on schedule check
+[2026-06-30T16:57:05.587+0000] {local_task_job_runner.py:222} INFO - ::endgroup::
+[2026-06-30T18:30:44.740+0000] {local_task_job_runner.py:120} INFO - ::group::Pre task execution logs
+[2026-06-30T18:30:44.795+0000] {taskinstance.py:2073} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: etl_food_42.load_to_mysql scheduled__2026-06-29T00:00:00+00:00 [queued]>
+[2026-06-30T18:30:44.805+0000] {taskinstance.py:2073} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: etl_food_42.load_to_mysql scheduled__2026-06-29T00:00:00+00:00 [queued]>
+[2026-06-30T18:30:44.805+0000] {taskinstance.py:2303} INFO - Starting attempt 1 of 3
+[2026-06-30T18:30:44.821+0000] {taskinstance.py:2327} INFO - Executing <Task(PythonOperator): load_to_mysql> on 2026-06-29 00:00:00+00:00
+[2026-06-30T18:30:44.832+0000] {warnings.py:110} WARNING - /home/***/.local/lib/python3.12/site-packages/***/task/task_runner/standard_task_runner.py:61: DeprecationWarning: This process (pid=154) is multi-threaded, use of fork() may lead to deadlocks in the child.
+  pid = os.fork()
+
+[2026-06-30T18:30:44.834+0000] {standard_task_runner.py:63} INFO - Started process 159 to run task
+[2026-06-30T18:30:44.834+0000] {standard_task_runner.py:90} INFO - Running: ['***', 'tasks', 'run', 'etl_food_42', 'load_to_mysql', 'scheduled__2026-06-29T00:00:00+00:00', '--job-id', '12', '--raw', '--subdir', 'DAGS_FOLDER/etl_food_42.py', '--cfg-path', '/tmp/tmp01h7hdc_']
+[2026-06-30T18:30:44.836+0000] {standard_task_runner.py:91} INFO - Job 12: Subtask load_to_mysql
+[2026-06-30T18:30:44.973+0000] {task_command.py:426} INFO - Running <TaskInstance: etl_food_42.load_to_mysql scheduled__2026-06-29T00:00:00+00:00 [running]> on host d38757cd525d
+[2026-06-30T18:30:45.162+0000] {taskinstance.py:2644} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='roll_42' AIRFLOW_CTX_DAG_ID='etl_food_42' AIRFLOW_CTX_TASK_ID='load_to_mysql' AIRFLOW_CTX_EXECUTION_DATE='2026-06-29T00:00:00+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='scheduled__2026-06-29T00:00:00+00:00'
+[2026-06-30T18:30:45.164+0000] {taskinstance.py:430} INFO - ::endgroup::
+[2026-06-30T18:30:45.294+0000] {base.py:84} INFO - Using connection ID 'mysql_default' for task execution.
+[2026-06-30T18:30:45.367+0000] {etl_food_42.py:219} INFO - Loaded 25 rows to staging and 20 rows to reporting
+[2026-06-30T18:30:45.368+0000] {python.py:237} INFO - Done. Returned value was: Loaded 25 rows
+[2026-06-30T18:30:45.368+0000] {taskinstance.py:441} INFO - ::group::Post task execution logs
+[2026-06-30T18:30:45.439+0000] {taskinstance.py:1205} INFO - Marking task as SUCCESS. dag_id=etl_food_42, task_id=load_to_mysql, execution_date=20260629T000000, start_date=20260630T183044, end_date=20260630T183045
+[2026-06-30T18:30:45.489+0000] {local_task_job_runner.py:240} INFO - Task exited with return code 0
+[2026-06-30T18:30:45.530+0000] {taskinstance.py:3482} INFO - 1 downstream tasks scheduled from follow-on schedule check
+[2026-06-30T18:30:45.534+0000] {local_task_job_runner.py:222} INFO - ::endgroup::

@@ -1,0 +1,62 @@
+[2026-06-30T16:57:07.212+0000] {local_task_job_runner.py:120} INFO - ::group::Pre task execution logs
+[2026-06-30T16:57:07.276+0000] {taskinstance.py:2073} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: etl_food_42.send_notification scheduled__2026-06-29T00:00:00+00:00 [queued]>
+[2026-06-30T16:57:07.291+0000] {taskinstance.py:2073} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: etl_food_42.send_notification scheduled__2026-06-29T00:00:00+00:00 [queued]>
+[2026-06-30T16:57:07.292+0000] {taskinstance.py:2303} INFO - Starting attempt 1 of 2
+[2026-06-30T16:57:07.321+0000] {taskinstance.py:2327} INFO - Executing <Task(PythonOperator): send_notification> on 2026-06-29 00:00:00+00:00
+[2026-06-30T16:57:07.340+0000] {warnings.py:110} WARNING - /home/***/.local/lib/python3.12/site-packages/***/task/task_runner/standard_task_runner.py:61: DeprecationWarning: This process (pid=311) is multi-threaded, use of fork() may lead to deadlocks in the child.
+  pid = os.fork()
+
+[2026-06-30T16:57:07.342+0000] {standard_task_runner.py:63} INFO - Started process 316 to run task
+[2026-06-30T16:57:07.342+0000] {standard_task_runner.py:90} INFO - Running: ['***', 'tasks', 'run', 'etl_food_42', 'send_notification', 'scheduled__2026-06-29T00:00:00+00:00', '--job-id', '22', '--raw', '--subdir', 'DAGS_FOLDER/etl_food_42.py', '--cfg-path', '/tmp/tmpczpgf5yw']
+[2026-06-30T16:57:07.345+0000] {standard_task_runner.py:91} INFO - Job 22: Subtask send_notification
+[2026-06-30T16:57:07.560+0000] {task_command.py:426} INFO - Running <TaskInstance: etl_food_42.send_notification scheduled__2026-06-29T00:00:00+00:00 [running]> on host e649e1f8bb0a
+[2026-06-30T16:57:07.832+0000] {taskinstance.py:2644} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='roll_42' AIRFLOW_CTX_DAG_ID='etl_food_42' AIRFLOW_CTX_TASK_ID='send_notification' AIRFLOW_CTX_EXECUTION_DATE='2026-06-29T00:00:00+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='scheduled__2026-06-29T00:00:00+00:00'
+[2026-06-30T16:57:07.834+0000] {taskinstance.py:430} INFO - ::endgroup::
+[2026-06-30T16:57:08.146+0000] {etl_food_42.py:231} INFO - ============================================================
+[2026-06-30T16:57:08.147+0000] {etl_food_42.py:232} INFO - PIPELINE EXECUTION SUMMARY
+[2026-06-30T16:57:08.147+0000] {etl_food_42.py:233} INFO - ============================================================
+[2026-06-30T16:57:08.148+0000] {etl_food_42.py:234} INFO - Total Orders Extracted: 25
+[2026-06-30T16:57:08.148+0000] {etl_food_42.py:235} INFO - Records Loaded to MySQL: 25
+[2026-06-30T16:57:08.148+0000] {etl_food_42.py:236} INFO - Data Issues Fixed: 2
+[2026-06-30T16:57:08.148+0000] {etl_food_42.py:237} INFO - Total Revenue: Rs.10,735.00
+[2026-06-30T16:57:08.148+0000] {etl_food_42.py:238} INFO - Top Restaurant: Biryani House
+[2026-06-30T16:57:08.148+0000] {etl_food_42.py:239} INFO - ============================================================
+[2026-06-30T16:57:08.148+0000] {etl_food_42.py:240} INFO - Pipeline completed successfully
+[2026-06-30T16:57:08.149+0000] {etl_food_42.py:241} INFO - ============================================================
+[2026-06-30T16:57:08.149+0000] {python.py:237} INFO - Done. Returned value was: Notification sent
+[2026-06-30T16:57:08.149+0000] {taskinstance.py:441} INFO - ::group::Post task execution logs
+[2026-06-30T16:57:08.279+0000] {taskinstance.py:1205} INFO - Marking task as SUCCESS. dag_id=etl_food_42, task_id=send_notification, execution_date=20260629T000000, start_date=20260630T165707, end_date=20260630T165708
+[2026-06-30T16:57:08.319+0000] {local_task_job_runner.py:240} INFO - Task exited with return code 0
+[2026-06-30T16:57:08.406+0000] {taskinstance.py:3482} INFO - 0 downstream tasks scheduled from follow-on schedule check
+[2026-06-30T16:57:08.409+0000] {local_task_job_runner.py:222} INFO - ::endgroup::
+[2026-06-30T18:30:47.039+0000] {local_task_job_runner.py:120} INFO - ::group::Pre task execution logs
+[2026-06-30T18:30:47.091+0000] {taskinstance.py:2073} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: etl_food_42.send_notification scheduled__2026-06-29T00:00:00+00:00 [queued]>
+[2026-06-30T18:30:47.099+0000] {taskinstance.py:2073} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: etl_food_42.send_notification scheduled__2026-06-29T00:00:00+00:00 [queued]>
+[2026-06-30T18:30:47.099+0000] {taskinstance.py:2303} INFO - Starting attempt 1 of 3
+[2026-06-30T18:30:47.114+0000] {taskinstance.py:2327} INFO - Executing <Task(PythonOperator): send_notification> on 2026-06-29 00:00:00+00:00
+[2026-06-30T18:30:47.121+0000] {warnings.py:110} WARNING - /home/***/.local/lib/python3.12/site-packages/***/task/task_runner/standard_task_runner.py:61: DeprecationWarning: This process (pid=160) is multi-threaded, use of fork() may lead to deadlocks in the child.
+  pid = os.fork()
+
+[2026-06-30T18:30:47.122+0000] {standard_task_runner.py:63} INFO - Started process 164 to run task
+[2026-06-30T18:30:47.123+0000] {standard_task_runner.py:90} INFO - Running: ['***', 'tasks', 'run', 'etl_food_42', 'send_notification', 'scheduled__2026-06-29T00:00:00+00:00', '--job-id', '13', '--raw', '--subdir', 'DAGS_FOLDER/etl_food_42.py', '--cfg-path', '/tmp/tmpupcfi0t4']
+[2026-06-30T18:30:47.125+0000] {standard_task_runner.py:91} INFO - Job 13: Subtask send_notification
+[2026-06-30T18:30:47.243+0000] {task_command.py:426} INFO - Running <TaskInstance: etl_food_42.send_notification scheduled__2026-06-29T00:00:00+00:00 [running]> on host d38757cd525d
+[2026-06-30T18:30:47.425+0000] {taskinstance.py:2644} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='roll_42' AIRFLOW_CTX_DAG_ID='etl_food_42' AIRFLOW_CTX_TASK_ID='send_notification' AIRFLOW_CTX_EXECUTION_DATE='2026-06-29T00:00:00+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='scheduled__2026-06-29T00:00:00+00:00'
+[2026-06-30T18:30:47.426+0000] {taskinstance.py:430} INFO - ::endgroup::
+[2026-06-30T18:30:47.603+0000] {etl_food_42.py:231} INFO - ============================================================
+[2026-06-30T18:30:47.603+0000] {etl_food_42.py:232} INFO - PIPELINE EXECUTION SUMMARY
+[2026-06-30T18:30:47.603+0000] {etl_food_42.py:233} INFO - ============================================================
+[2026-06-30T18:30:47.603+0000] {etl_food_42.py:234} INFO - Total Orders Extracted: 25
+[2026-06-30T18:30:47.604+0000] {etl_food_42.py:235} INFO - Records Loaded to MySQL: 25
+[2026-06-30T18:30:47.604+0000] {etl_food_42.py:236} INFO - Data Issues Fixed: 2
+[2026-06-30T18:30:47.604+0000] {etl_food_42.py:237} INFO - Total Revenue: Rs.10,735.00
+[2026-06-30T18:30:47.604+0000] {etl_food_42.py:238} INFO - Top Restaurant: Biryani House
+[2026-06-30T18:30:47.604+0000] {etl_food_42.py:239} INFO - ============================================================
+[2026-06-30T18:30:47.604+0000] {etl_food_42.py:240} INFO - Pipeline completed successfully
+[2026-06-30T18:30:47.604+0000] {etl_food_42.py:241} INFO - ============================================================
+[2026-06-30T18:30:47.604+0000] {python.py:237} INFO - Done. Returned value was: Notification sent
+[2026-06-30T18:30:47.604+0000] {taskinstance.py:441} INFO - ::group::Post task execution logs
+[2026-06-30T18:30:47.686+0000] {taskinstance.py:1205} INFO - Marking task as SUCCESS. dag_id=etl_food_42, task_id=send_notification, execution_date=20260629T000000, start_date=20260630T183047, end_date=20260630T183047
+[2026-06-30T18:30:47.736+0000] {local_task_job_runner.py:240} INFO - Task exited with return code 0
+[2026-06-30T18:30:47.782+0000] {taskinstance.py:3482} INFO - 0 downstream tasks scheduled from follow-on schedule check
+[2026-06-30T18:30:47.785+0000] {local_task_job_runner.py:222} INFO - ::endgroup::

@@ -1,0 +1,280 @@
+[2026-06-30T11:41:32.076+0000] {local_task_job_runner.py:120} INFO - ::group::Pre task execution logs
+[2026-06-30T11:41:32.114+0000] {taskinstance.py:2073} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: etl_food_42.extract_csv scheduled__2026-06-29T00:00:00+00:00 [queued]>
+[2026-06-30T11:41:32.123+0000] {taskinstance.py:2073} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: etl_food_42.extract_csv scheduled__2026-06-29T00:00:00+00:00 [queued]>
+[2026-06-30T11:41:32.123+0000] {taskinstance.py:2303} INFO - Starting attempt 1 of 2
+[2026-06-30T11:41:32.139+0000] {taskinstance.py:2327} INFO - Executing <Task(PythonOperator): extract_csv> on 2026-06-29 00:00:00+00:00
+[2026-06-30T11:41:32.149+0000] {warnings.py:110} WARNING - /home/***/.local/lib/python3.12/site-packages/***/task/task_runner/standard_task_runner.py:61: DeprecationWarning: This process (pid=123) is multi-threaded, use of fork() may lead to deadlocks in the child.
+  pid = os.fork()
+
+[2026-06-30T11:41:32.150+0000] {standard_task_runner.py:63} INFO - Started process 128 to run task
+[2026-06-30T11:41:32.151+0000] {standard_task_runner.py:90} INFO - Running: ['***', 'tasks', 'run', 'etl_food_42', 'extract_csv', 'scheduled__2026-06-29T00:00:00+00:00', '--job-id', '4', '--raw', '--subdir', 'DAGS_FOLDER/etl_foods_42.py', '--cfg-path', '/tmp/tmpniv21oh9']
+[2026-06-30T11:41:32.152+0000] {standard_task_runner.py:91} INFO - Job 4: Subtask extract_csv
+[2026-06-30T11:41:32.274+0000] {task_command.py:426} INFO - Running <TaskInstance: etl_food_42.extract_csv scheduled__2026-06-29T00:00:00+00:00 [running]> on host 7fad74dde5ec
+[2026-06-30T11:41:32.441+0000] {taskinstance.py:2644} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='roll_42' AIRFLOW_CTX_DAG_ID='etl_food_42' AIRFLOW_CTX_TASK_ID='extract_csv' AIRFLOW_CTX_EXECUTION_DATE='2026-06-29T00:00:00+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='scheduled__2026-06-29T00:00:00+00:00'
+[2026-06-30T11:41:32.443+0000] {taskinstance.py:430} INFO - ::endgroup::
+[2026-06-30T11:41:32.473+0000] {taskinstance.py:441} INFO - ::group::Post task execution logs
+[2026-06-30T11:41:32.474+0000] {taskinstance.py:2890} ERROR - Task failed with exception
+Traceback (most recent call last):
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/models/taskinstance.py", line 465, in _execute_task
+    result = _execute_callable(context=context, **execute_callable_kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/models/taskinstance.py", line 432, in _execute_callable
+    return execute_callable(context=context, **execute_callable_kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/models/baseoperator.py", line 400, in wrapper
+    return func(self, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/operators/python.py", line 235, in execute
+    return_value = self.execute_callable()
+                   ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/operators/python.py", line 252, in execute_callable
+    return self.python_callable(*self.op_args, **self.op_kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/airflow/dags/etl_foods_42.py", line 30, in extract_csv
+    df = pd.read_csv(file_path)
+         ^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/pandas/io/parsers/readers.py", line 948, in read_csv
+    return _read(filepath_or_buffer, kwds)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/pandas/io/parsers/readers.py", line 611, in _read
+    parser = TextFileReader(filepath_or_buffer, **kwds)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/pandas/io/parsers/readers.py", line 1448, in __init__
+    self._engine = self._make_engine(f, self.engine)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/pandas/io/parsers/readers.py", line 1705, in _make_engine
+    self.handles = get_handle(
+                   ^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/pandas/io/common.py", line 863, in get_handle
+    handle = open(
+             ^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/opt/airflow/data/domain_2_food_delivery.csv'
+[2026-06-30T11:41:32.510+0000] {taskinstance.py:1205} INFO - Marking task as UP_FOR_RETRY. dag_id=etl_food_42, task_id=extract_csv, execution_date=20260629T000000, start_date=20260630T114132, end_date=20260630T114132
+[2026-06-30T11:41:32.524+0000] {standard_task_runner.py:110} ERROR - Failed to execute job 4 for task extract_csv ([Errno 2] No such file or directory: '/opt/airflow/data/domain_2_food_delivery.csv'; 128)
+[2026-06-30T11:41:32.564+0000] {local_task_job_runner.py:240} INFO - Task exited with return code 1
+[2026-06-30T11:41:32.625+0000] {taskinstance.py:3482} INFO - 0 downstream tasks scheduled from follow-on schedule check
+[2026-06-30T11:41:32.628+0000] {local_task_job_runner.py:222} INFO - ::endgroup::
+[2026-06-30T11:59:27.356+0000] {local_task_job_runner.py:120} INFO - ::group::Pre task execution logs
+[2026-06-30T11:59:27.390+0000] {taskinstance.py:2073} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: etl_food_42.extract_csv scheduled__2026-06-29T00:00:00+00:00 [queued]>
+[2026-06-30T11:59:27.395+0000] {taskinstance.py:2073} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: etl_food_42.extract_csv scheduled__2026-06-29T00:00:00+00:00 [queued]>
+[2026-06-30T11:59:27.395+0000] {taskinstance.py:2303} INFO - Starting attempt 1 of 2
+[2026-06-30T11:59:27.402+0000] {taskinstance.py:2327} INFO - Executing <Task(PythonOperator): extract_csv> on 2026-06-29 00:00:00+00:00
+[2026-06-30T11:59:27.409+0000] {warnings.py:110} WARNING - /home/***/.local/lib/python3.12/site-packages/***/task/task_runner/standard_task_runner.py:61: DeprecationWarning: This process (pid=397) is multi-threaded, use of fork() may lead to deadlocks in the child.
+  pid = os.fork()
+
+[2026-06-30T11:59:27.410+0000] {standard_task_runner.py:63} INFO - Started process 399 to run task
+[2026-06-30T11:59:27.412+0000] {standard_task_runner.py:90} INFO - Running: ['***', 'tasks', 'run', 'etl_food_42', 'extract_csv', 'scheduled__2026-06-29T00:00:00+00:00', '--job-id', '15', '--raw', '--subdir', 'DAGS_FOLDER/etl_food_42.py', '--cfg-path', '/tmp/tmpk4dmbpg0']
+[2026-06-30T11:59:27.413+0000] {standard_task_runner.py:91} INFO - Job 15: Subtask extract_csv
+[2026-06-30T11:59:27.517+0000] {task_command.py:426} INFO - Running <TaskInstance: etl_food_42.extract_csv scheduled__2026-06-29T00:00:00+00:00 [running]> on host 7fad74dde5ec
+[2026-06-30T11:59:27.658+0000] {taskinstance.py:2644} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='roll_42' AIRFLOW_CTX_DAG_ID='etl_food_42' AIRFLOW_CTX_TASK_ID='extract_csv' AIRFLOW_CTX_EXECUTION_DATE='2026-06-29T00:00:00+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='scheduled__2026-06-29T00:00:00+00:00'
+[2026-06-30T11:59:27.659+0000] {taskinstance.py:430} INFO - ::endgroup::
+[2026-06-30T11:59:27.666+0000] {taskinstance.py:441} INFO - ::group::Post task execution logs
+[2026-06-30T11:59:27.666+0000] {taskinstance.py:2890} ERROR - Task failed with exception
+Traceback (most recent call last):
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/models/taskinstance.py", line 465, in _execute_task
+    result = _execute_callable(context=context, **execute_callable_kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/models/taskinstance.py", line 432, in _execute_callable
+    return execute_callable(context=context, **execute_callable_kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/models/baseoperator.py", line 400, in wrapper
+    return func(self, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/operators/python.py", line 235, in execute
+    return_value = self.execute_callable()
+                   ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/operators/python.py", line 252, in execute_callable
+    return self.python_callable(*self.op_args, **self.op_kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/airflow/dags/etl_food_42.py", line 30, in extract_csv
+    df = pd.read_csv(file_path)
+         ^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/pandas/io/parsers/readers.py", line 948, in read_csv
+    return _read(filepath_or_buffer, kwds)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/pandas/io/parsers/readers.py", line 611, in _read
+    parser = TextFileReader(filepath_or_buffer, **kwds)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/pandas/io/parsers/readers.py", line 1448, in __init__
+    self._engine = self._make_engine(f, self.engine)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/pandas/io/parsers/readers.py", line 1705, in _make_engine
+    self.handles = get_handle(
+                   ^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/pandas/io/common.py", line 863, in get_handle
+    handle = open(
+             ^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/opt/airflow/data/domain_2_food_delivery.csv'
+[2026-06-30T11:59:27.695+0000] {taskinstance.py:1205} INFO - Marking task as UP_FOR_RETRY. dag_id=etl_food_42, task_id=extract_csv, execution_date=20260629T000000, start_date=20260630T115927, end_date=20260630T115927
+[2026-06-30T11:59:27.704+0000] {standard_task_runner.py:110} ERROR - Failed to execute job 15 for task extract_csv ([Errno 2] No such file or directory: '/opt/airflow/data/domain_2_food_delivery.csv'; 399)
+[2026-06-30T11:59:27.743+0000] {local_task_job_runner.py:240} INFO - Task exited with return code 1
+[2026-06-30T11:59:27.781+0000] {taskinstance.py:3482} INFO - 0 downstream tasks scheduled from follow-on schedule check
+[2026-06-30T11:59:27.782+0000] {local_task_job_runner.py:222} INFO - ::endgroup::
+[2026-06-30T12:12:30.260+0000] {local_task_job_runner.py:120} INFO - ::group::Pre task execution logs
+[2026-06-30T12:12:30.303+0000] {taskinstance.py:2073} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: etl_food_42.extract_csv scheduled__2026-06-29T00:00:00+00:00 [queued]>
+[2026-06-30T12:12:30.311+0000] {taskinstance.py:2073} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: etl_food_42.extract_csv scheduled__2026-06-29T00:00:00+00:00 [queued]>
+[2026-06-30T12:12:30.312+0000] {taskinstance.py:2303} INFO - Starting attempt 1 of 2
+[2026-06-30T12:12:30.326+0000] {taskinstance.py:2327} INFO - Executing <Task(PythonOperator): extract_csv> on 2026-06-29 00:00:00+00:00
+[2026-06-30T12:12:30.334+0000] {warnings.py:110} WARNING - /home/***/.local/lib/python3.12/site-packages/***/task/task_runner/standard_task_runner.py:61: DeprecationWarning: This process (pid=577) is multi-threaded, use of fork() may lead to deadlocks in the child.
+  pid = os.fork()
+
+[2026-06-30T12:12:30.335+0000] {standard_task_runner.py:63} INFO - Started process 589 to run task
+[2026-06-30T12:12:30.336+0000] {standard_task_runner.py:90} INFO - Running: ['***', 'tasks', 'run', 'etl_food_42', 'extract_csv', 'scheduled__2026-06-29T00:00:00+00:00', '--job-id', '20', '--raw', '--subdir', 'DAGS_FOLDER/etl_food_42.py', '--cfg-path', '/tmp/tmpb1yxuwe9']
+[2026-06-30T12:12:30.337+0000] {standard_task_runner.py:91} INFO - Job 20: Subtask extract_csv
+[2026-06-30T12:12:30.469+0000] {task_command.py:426} INFO - Running <TaskInstance: etl_food_42.extract_csv scheduled__2026-06-29T00:00:00+00:00 [running]> on host 7fad74dde5ec
+[2026-06-30T12:12:30.671+0000] {taskinstance.py:2644} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='roll_42' AIRFLOW_CTX_DAG_ID='etl_food_42' AIRFLOW_CTX_TASK_ID='extract_csv' AIRFLOW_CTX_EXECUTION_DATE='2026-06-29T00:00:00+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='scheduled__2026-06-29T00:00:00+00:00'
+[2026-06-30T12:12:30.673+0000] {taskinstance.py:430} INFO - ::endgroup::
+[2026-06-30T12:12:30.691+0000] {etl_food_42.py:31} INFO - Extracted 25 rows
+[2026-06-30T12:12:30.777+0000] {python.py:237} INFO - Done. Returned value was: Extracted 25 rows
+[2026-06-30T12:12:30.778+0000] {taskinstance.py:441} INFO - ::group::Post task execution logs
+[2026-06-30T12:12:30.858+0000] {taskinstance.py:1205} INFO - Marking task as SUCCESS. dag_id=etl_food_42, task_id=extract_csv, execution_date=20260629T000000, start_date=20260630T121230, end_date=20260630T121230
+[2026-06-30T12:12:30.908+0000] {local_task_job_runner.py:240} INFO - Task exited with return code 0
+[2026-06-30T12:12:30.952+0000] {taskinstance.py:3482} INFO - 0 downstream tasks scheduled from follow-on schedule check
+[2026-06-30T12:12:30.954+0000] {local_task_job_runner.py:222} INFO - ::endgroup::
+[2026-06-30T12:26:55.617+0000] {local_task_job_runner.py:120} INFO - ::group::Pre task execution logs
+[2026-06-30T12:26:55.657+0000] {taskinstance.py:2073} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: etl_food_42.extract_csv scheduled__2026-06-29T00:00:00+00:00 [queued]>
+[2026-06-30T12:26:55.664+0000] {taskinstance.py:2073} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: etl_food_42.extract_csv scheduled__2026-06-29T00:00:00+00:00 [queued]>
+[2026-06-30T12:26:55.664+0000] {taskinstance.py:2303} INFO - Starting attempt 1 of 3
+[2026-06-30T12:26:55.678+0000] {taskinstance.py:2327} INFO - Executing <Task(PythonOperator): extract_csv> on 2026-06-29 00:00:00+00:00
+[2026-06-30T12:26:55.685+0000] {warnings.py:110} WARNING - /home/***/.local/lib/python3.12/site-packages/***/task/task_runner/standard_task_runner.py:61: DeprecationWarning: This process (pid=812) is multi-threaded, use of fork() may lead to deadlocks in the child.
+  pid = os.fork()
+
+[2026-06-30T12:26:55.686+0000] {standard_task_runner.py:63} INFO - Started process 816 to run task
+[2026-06-30T12:26:55.687+0000] {standard_task_runner.py:90} INFO - Running: ['***', 'tasks', 'run', 'etl_food_42', 'extract_csv', 'scheduled__2026-06-29T00:00:00+00:00', '--job-id', '32', '--raw', '--subdir', 'DAGS_FOLDER/etl_food_42.py', '--cfg-path', '/tmp/tmps2081u7n']
+[2026-06-30T12:26:55.689+0000] {standard_task_runner.py:91} INFO - Job 32: Subtask extract_csv
+[2026-06-30T12:26:55.805+0000] {task_command.py:426} INFO - Running <TaskInstance: etl_food_42.extract_csv scheduled__2026-06-29T00:00:00+00:00 [running]> on host 7fad74dde5ec
+[2026-06-30T12:26:55.970+0000] {taskinstance.py:2644} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='roll_42' AIRFLOW_CTX_DAG_ID='etl_food_42' AIRFLOW_CTX_TASK_ID='extract_csv' AIRFLOW_CTX_EXECUTION_DATE='2026-06-29T00:00:00+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='scheduled__2026-06-29T00:00:00+00:00'
+[2026-06-30T12:26:55.971+0000] {taskinstance.py:430} INFO - ::endgroup::
+[2026-06-30T12:26:55.986+0000] {etl_food_42.py:35} INFO - Extracted 25 rows from CSV
+[2026-06-30T12:26:56.057+0000] {python.py:237} INFO - Done. Returned value was: Extracted 25 rows
+[2026-06-30T12:26:56.057+0000] {taskinstance.py:441} INFO - ::group::Post task execution logs
+[2026-06-30T12:26:56.116+0000] {taskinstance.py:1205} INFO - Marking task as SUCCESS. dag_id=etl_food_42, task_id=extract_csv, execution_date=20260629T000000, start_date=20260630T122655, end_date=20260630T122656
+[2026-06-30T12:26:56.139+0000] {local_task_job_runner.py:240} INFO - Task exited with return code 0
+[2026-06-30T12:26:56.199+0000] {taskinstance.py:3482} INFO - 0 downstream tasks scheduled from follow-on schedule check
+[2026-06-30T12:26:56.200+0000] {local_task_job_runner.py:222} INFO - ::endgroup::
+[2026-06-30T12:35:21.899+0000] {local_task_job_runner.py:120} INFO - ::group::Pre task execution logs
+[2026-06-30T12:35:21.934+0000] {taskinstance.py:2073} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: etl_food_42.extract_csv scheduled__2026-06-29T00:00:00+00:00 [queued]>
+[2026-06-30T12:35:21.939+0000] {taskinstance.py:2073} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: etl_food_42.extract_csv scheduled__2026-06-29T00:00:00+00:00 [queued]>
+[2026-06-30T12:35:21.939+0000] {taskinstance.py:2303} INFO - Starting attempt 1 of 3
+[2026-06-30T12:35:21.949+0000] {taskinstance.py:2327} INFO - Executing <Task(PythonOperator): extract_csv> on 2026-06-29 00:00:00+00:00
+[2026-06-30T12:35:21.961+0000] {warnings.py:110} WARNING - /home/***/.local/lib/python3.12/site-packages/***/task/task_runner/standard_task_runner.py:61: DeprecationWarning: This process (pid=948) is multi-threaded, use of fork() may lead to deadlocks in the child.
+  pid = os.fork()
+
+[2026-06-30T12:35:21.962+0000] {standard_task_runner.py:63} INFO - Started process 953 to run task
+[2026-06-30T12:35:21.963+0000] {standard_task_runner.py:90} INFO - Running: ['***', 'tasks', 'run', 'etl_food_42', 'extract_csv', 'scheduled__2026-06-29T00:00:00+00:00', '--job-id', '41', '--raw', '--subdir', 'DAGS_FOLDER/etl_food_42.py', '--cfg-path', '/tmp/tmptt85okxb']
+[2026-06-30T12:35:21.964+0000] {standard_task_runner.py:91} INFO - Job 41: Subtask extract_csv
+[2026-06-30T12:35:22.081+0000] {task_command.py:426} INFO - Running <TaskInstance: etl_food_42.extract_csv scheduled__2026-06-29T00:00:00+00:00 [running]> on host 7fad74dde5ec
+[2026-06-30T12:35:22.231+0000] {taskinstance.py:2644} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='roll_42' AIRFLOW_CTX_DAG_ID='etl_food_42' AIRFLOW_CTX_TASK_ID='extract_csv' AIRFLOW_CTX_EXECUTION_DATE='2026-06-29T00:00:00+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='scheduled__2026-06-29T00:00:00+00:00'
+[2026-06-30T12:35:22.233+0000] {taskinstance.py:430} INFO - ::endgroup::
+[2026-06-30T12:35:22.243+0000] {etl_food_42.py:31} INFO - Extracted 25 rows from CSV
+[2026-06-30T12:35:22.302+0000] {python.py:237} INFO - Done. Returned value was: Extracted 25 rows
+[2026-06-30T12:35:22.302+0000] {taskinstance.py:441} INFO - ::group::Post task execution logs
+[2026-06-30T12:35:22.359+0000] {taskinstance.py:1205} INFO - Marking task as SUCCESS. dag_id=etl_food_42, task_id=extract_csv, execution_date=20260629T000000, start_date=20260630T123521, end_date=20260630T123522
+[2026-06-30T12:35:22.376+0000] {local_task_job_runner.py:240} INFO - Task exited with return code 0
+[2026-06-30T12:35:22.414+0000] {taskinstance.py:3482} INFO - 1 downstream tasks scheduled from follow-on schedule check
+[2026-06-30T12:35:22.417+0000] {local_task_job_runner.py:222} INFO - ::endgroup::
+[2026-06-30T12:36:44.520+0000] {local_task_job_runner.py:120} INFO - ::group::Pre task execution logs
+[2026-06-30T12:36:44.562+0000] {taskinstance.py:2073} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: etl_food_42.extract_csv scheduled__2026-06-29T00:00:00+00:00 [queued]>
+[2026-06-30T12:36:44.571+0000] {taskinstance.py:2073} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: etl_food_42.extract_csv scheduled__2026-06-29T00:00:00+00:00 [queued]>
+[2026-06-30T12:36:44.571+0000] {taskinstance.py:2303} INFO - Starting attempt 1 of 3
+[2026-06-30T12:36:44.587+0000] {taskinstance.py:2327} INFO - Executing <Task(PythonOperator): extract_csv> on 2026-06-29 00:00:00+00:00
+[2026-06-30T12:36:44.598+0000] {warnings.py:110} WARNING - /home/***/.local/lib/python3.12/site-packages/***/task/task_runner/standard_task_runner.py:61: DeprecationWarning: This process (pid=974) is multi-threaded, use of fork() may lead to deadlocks in the child.
+  pid = os.fork()
+
+[2026-06-30T12:36:44.599+0000] {standard_task_runner.py:63} INFO - Started process 976 to run task
+[2026-06-30T12:36:44.599+0000] {standard_task_runner.py:90} INFO - Running: ['***', 'tasks', 'run', 'etl_food_42', 'extract_csv', 'scheduled__2026-06-29T00:00:00+00:00', '--job-id', '44', '--raw', '--subdir', 'DAGS_FOLDER/etl_food_42.py', '--cfg-path', '/tmp/tmpfdw_goff']
+[2026-06-30T12:36:44.601+0000] {standard_task_runner.py:91} INFO - Job 44: Subtask extract_csv
+[2026-06-30T12:36:44.712+0000] {task_command.py:426} INFO - Running <TaskInstance: etl_food_42.extract_csv scheduled__2026-06-29T00:00:00+00:00 [running]> on host 7fad74dde5ec
+[2026-06-30T12:36:44.863+0000] {taskinstance.py:2644} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='roll_42' AIRFLOW_CTX_DAG_ID='etl_food_42' AIRFLOW_CTX_TASK_ID='extract_csv' AIRFLOW_CTX_EXECUTION_DATE='2026-06-29T00:00:00+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='scheduled__2026-06-29T00:00:00+00:00'
+[2026-06-30T12:36:44.864+0000] {taskinstance.py:430} INFO - ::endgroup::
+[2026-06-30T12:36:44.874+0000] {etl_food_42.py:31} INFO - Extracted 25 rows from CSV
+[2026-06-30T12:36:44.945+0000] {python.py:237} INFO - Done. Returned value was: Extracted 25 rows
+[2026-06-30T12:36:44.946+0000] {taskinstance.py:441} INFO - ::group::Post task execution logs
+[2026-06-30T12:36:45.019+0000] {taskinstance.py:1205} INFO - Marking task as SUCCESS. dag_id=etl_food_42, task_id=extract_csv, execution_date=20260629T000000, start_date=20260630T123644, end_date=20260630T123645
+[2026-06-30T12:36:45.052+0000] {local_task_job_runner.py:240} INFO - Task exited with return code 0
+[2026-06-30T12:36:45.108+0000] {taskinstance.py:3482} INFO - 1 downstream tasks scheduled from follow-on schedule check
+[2026-06-30T12:36:45.112+0000] {local_task_job_runner.py:222} INFO - ::endgroup::
+[2026-06-30T12:44:44.323+0000] {local_task_job_runner.py:120} INFO - ::group::Pre task execution logs
+[2026-06-30T12:44:44.364+0000] {taskinstance.py:2073} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: etl_food_42.extract_csv scheduled__2026-06-29T00:00:00+00:00 [queued]>
+[2026-06-30T12:44:44.373+0000] {taskinstance.py:2073} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: etl_food_42.extract_csv scheduled__2026-06-29T00:00:00+00:00 [queued]>
+[2026-06-30T12:44:44.373+0000] {taskinstance.py:2303} INFO - Starting attempt 1 of 2
+[2026-06-30T12:44:44.387+0000] {taskinstance.py:2327} INFO - Executing <Task(PythonOperator): extract_csv> on 2026-06-29 00:00:00+00:00
+[2026-06-30T12:44:44.400+0000] {warnings.py:110} WARNING - /home/***/.local/lib/python3.12/site-packages/***/task/task_runner/standard_task_runner.py:61: DeprecationWarning: This process (pid=1104) is multi-threaded, use of fork() may lead to deadlocks in the child.
+  pid = os.fork()
+
+[2026-06-30T12:44:44.401+0000] {standard_task_runner.py:63} INFO - Started process 1114 to run task
+[2026-06-30T12:44:44.401+0000] {standard_task_runner.py:90} INFO - Running: ['***', 'tasks', 'run', 'etl_food_42', 'extract_csv', 'scheduled__2026-06-29T00:00:00+00:00', '--job-id', '52', '--raw', '--subdir', 'DAGS_FOLDER/etl_food_42.py', '--cfg-path', '/tmp/tmpp_a07tae']
+[2026-06-30T12:44:44.403+0000] {standard_task_runner.py:91} INFO - Job 52: Subtask extract_csv
+[2026-06-30T12:44:44.542+0000] {task_command.py:426} INFO - Running <TaskInstance: etl_food_42.extract_csv scheduled__2026-06-29T00:00:00+00:00 [running]> on host 7fad74dde5ec
+[2026-06-30T12:44:44.717+0000] {taskinstance.py:2644} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='roll_42' AIRFLOW_CTX_DAG_ID='etl_food_42' AIRFLOW_CTX_TASK_ID='extract_csv' AIRFLOW_CTX_EXECUTION_DATE='2026-06-29T00:00:00+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='scheduled__2026-06-29T00:00:00+00:00'
+[2026-06-30T12:44:44.719+0000] {taskinstance.py:430} INFO - ::endgroup::
+[2026-06-30T12:44:44.739+0000] {etl_food_42.py:36} INFO - Extracted 25 rows from CSV
+[2026-06-30T12:44:44.814+0000] {python.py:237} INFO - Done. Returned value was: Extracted 25 rows
+[2026-06-30T12:44:44.815+0000] {taskinstance.py:441} INFO - ::group::Post task execution logs
+[2026-06-30T12:44:44.896+0000] {taskinstance.py:1205} INFO - Marking task as SUCCESS. dag_id=etl_food_42, task_id=extract_csv, execution_date=20260629T000000, start_date=20260630T124444, end_date=20260630T124444
+[2026-06-30T12:44:44.935+0000] {local_task_job_runner.py:240} INFO - Task exited with return code 0
+[2026-06-30T12:44:44.975+0000] {taskinstance.py:3482} INFO - 1 downstream tasks scheduled from follow-on schedule check
+[2026-06-30T12:44:44.977+0000] {local_task_job_runner.py:222} INFO - ::endgroup::
+[2026-06-30T16:49:28.433+0000] {local_task_job_runner.py:120} INFO - ::group::Pre task execution logs
+[2026-06-30T16:49:28.519+0000] {taskinstance.py:2073} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: etl_food_42.extract_csv scheduled__2026-06-29T00:00:00+00:00 [queued]>
+[2026-06-30T16:49:28.538+0000] {taskinstance.py:2073} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: etl_food_42.extract_csv scheduled__2026-06-29T00:00:00+00:00 [queued]>
+[2026-06-30T16:49:28.539+0000] {taskinstance.py:2303} INFO - Starting attempt 1 of 2
+[2026-06-30T16:49:28.567+0000] {taskinstance.py:2327} INFO - Executing <Task(PythonOperator): extract_csv> on 2026-06-29 00:00:00+00:00
+[2026-06-30T16:49:28.580+0000] {warnings.py:110} WARNING - /home/***/.local/lib/python3.12/site-packages/***/task/task_runner/standard_task_runner.py:61: DeprecationWarning: This process (pid=160) is multi-threaded, use of fork() may lead to deadlocks in the child.
+  pid = os.fork()
+
+[2026-06-30T16:49:28.581+0000] {standard_task_runner.py:63} INFO - Started process 163 to run task
+[2026-06-30T16:49:28.582+0000] {standard_task_runner.py:90} INFO - Running: ['***', 'tasks', 'run', 'etl_food_42', 'extract_csv', 'scheduled__2026-06-29T00:00:00+00:00', '--job-id', '3', '--raw', '--subdir', 'DAGS_FOLDER/etl_food_42.py', '--cfg-path', '/tmp/tmpyh_5xy4t']
+[2026-06-30T16:49:28.585+0000] {standard_task_runner.py:91} INFO - Job 3: Subtask extract_csv
+[2026-06-30T16:49:28.828+0000] {task_command.py:426} INFO - Running <TaskInstance: etl_food_42.extract_csv scheduled__2026-06-29T00:00:00+00:00 [running]> on host e649e1f8bb0a
+[2026-06-30T16:49:29.120+0000] {taskinstance.py:2644} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='roll_42' AIRFLOW_CTX_DAG_ID='etl_food_42' AIRFLOW_CTX_TASK_ID='extract_csv' AIRFLOW_CTX_EXECUTION_DATE='2026-06-29T00:00:00+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='scheduled__2026-06-29T00:00:00+00:00'
+[2026-06-30T16:49:29.122+0000] {taskinstance.py:430} INFO - ::endgroup::
+[2026-06-30T16:49:29.165+0000] {etl_food_42.py:36} INFO - Extracted 25 rows from CSV
+[2026-06-30T16:49:29.309+0000] {python.py:237} INFO - Done. Returned value was: Extracted 25 rows
+[2026-06-30T16:49:29.311+0000] {taskinstance.py:441} INFO - ::group::Post task execution logs
+[2026-06-30T16:49:29.427+0000] {taskinstance.py:1205} INFO - Marking task as SUCCESS. dag_id=etl_food_42, task_id=extract_csv, execution_date=20260629T000000, start_date=20260630T164928, end_date=20260630T164929
+[2026-06-30T16:49:29.477+0000] {local_task_job_runner.py:240} INFO - Task exited with return code 0
+[2026-06-30T16:49:29.553+0000] {taskinstance.py:3482} INFO - 1 downstream tasks scheduled from follow-on schedule check
+[2026-06-30T16:49:29.559+0000] {local_task_job_runner.py:222} INFO - ::endgroup::
+[2026-06-30T16:56:55.245+0000] {local_task_job_runner.py:120} INFO - ::group::Pre task execution logs
+[2026-06-30T16:56:55.319+0000] {taskinstance.py:2073} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: etl_food_42.extract_csv scheduled__2026-06-29T00:00:00+00:00 [queued]>
+[2026-06-30T16:56:55.331+0000] {taskinstance.py:2073} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: etl_food_42.extract_csv scheduled__2026-06-29T00:00:00+00:00 [queued]>
+[2026-06-30T16:56:55.331+0000] {taskinstance.py:2303} INFO - Starting attempt 1 of 2
+[2026-06-30T16:56:55.354+0000] {taskinstance.py:2327} INFO - Executing <Task(PythonOperator): extract_csv> on 2026-06-29 00:00:00+00:00
+[2026-06-30T16:56:55.367+0000] {warnings.py:110} WARNING - /home/***/.local/lib/python3.12/site-packages/***/task/task_runner/standard_task_runner.py:61: DeprecationWarning: This process (pid=287) is multi-threaded, use of fork() may lead to deadlocks in the child.
+  pid = os.fork()
+
+[2026-06-30T16:56:55.369+0000] {standard_task_runner.py:63} INFO - Started process 291 to run task
+[2026-06-30T16:56:55.370+0000] {standard_task_runner.py:90} INFO - Running: ['***', 'tasks', 'run', 'etl_food_42', 'extract_csv', 'scheduled__2026-06-29T00:00:00+00:00', '--job-id', '13', '--raw', '--subdir', 'DAGS_FOLDER/etl_food_42.py', '--cfg-path', '/tmp/tmpz2usnz7p']
+[2026-06-30T16:56:55.375+0000] {standard_task_runner.py:91} INFO - Job 13: Subtask extract_csv
+[2026-06-30T16:56:55.634+0000] {task_command.py:426} INFO - Running <TaskInstance: etl_food_42.extract_csv scheduled__2026-06-29T00:00:00+00:00 [running]> on host e649e1f8bb0a
+[2026-06-30T16:56:55.892+0000] {taskinstance.py:2644} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='roll_42' AIRFLOW_CTX_DAG_ID='etl_food_42' AIRFLOW_CTX_TASK_ID='extract_csv' AIRFLOW_CTX_EXECUTION_DATE='2026-06-29T00:00:00+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='scheduled__2026-06-29T00:00:00+00:00'
+[2026-06-30T16:56:55.894+0000] {taskinstance.py:430} INFO - ::endgroup::
+[2026-06-30T16:56:55.918+0000] {etl_food_42.py:36} INFO - Extracted 25 rows from CSV
+[2026-06-30T16:56:56.024+0000] {python.py:237} INFO - Done. Returned value was: Extracted 25 rows
+[2026-06-30T16:56:56.025+0000] {taskinstance.py:441} INFO - ::group::Post task execution logs
+[2026-06-30T16:56:56.164+0000] {taskinstance.py:1205} INFO - Marking task as SUCCESS. dag_id=etl_food_42, task_id=extract_csv, execution_date=20260629T000000, start_date=20260630T165655, end_date=20260630T165656
+[2026-06-30T16:56:56.225+0000] {local_task_job_runner.py:240} INFO - Task exited with return code 0
+[2026-06-30T16:56:56.326+0000] {taskinstance.py:3482} INFO - 1 downstream tasks scheduled from follow-on schedule check
+[2026-06-30T16:56:56.331+0000] {local_task_job_runner.py:222} INFO - ::endgroup::
+[2026-06-30T18:30:38.536+0000] {local_task_job_runner.py:120} INFO - ::group::Pre task execution logs
+[2026-06-30T18:30:38.583+0000] {taskinstance.py:2073} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: etl_food_42.extract_csv scheduled__2026-06-29T00:00:00+00:00 [queued]>
+[2026-06-30T18:30:38.591+0000] {taskinstance.py:2073} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: etl_food_42.extract_csv scheduled__2026-06-29T00:00:00+00:00 [queued]>
+[2026-06-30T18:30:38.591+0000] {taskinstance.py:2303} INFO - Starting attempt 1 of 3
+[2026-06-30T18:30:38.606+0000] {taskinstance.py:2327} INFO - Executing <Task(PythonOperator): extract_csv> on 2026-06-29 00:00:00+00:00
+[2026-06-30T18:30:38.616+0000] {warnings.py:110} WARNING - /home/***/.local/lib/python3.12/site-packages/***/task/task_runner/standard_task_runner.py:61: DeprecationWarning: This process (pid=136) is multi-threaded, use of fork() may lead to deadlocks in the child.
+  pid = os.fork()
+
+[2026-06-30T18:30:38.617+0000] {standard_task_runner.py:63} INFO - Started process 141 to run task
+[2026-06-30T18:30:38.617+0000] {standard_task_runner.py:90} INFO - Running: ['***', 'tasks', 'run', 'etl_food_42', 'extract_csv', 'scheduled__2026-06-29T00:00:00+00:00', '--job-id', '6', '--raw', '--subdir', 'DAGS_FOLDER/etl_food_42.py', '--cfg-path', '/tmp/tmpfqmguvob']
+[2026-06-30T18:30:38.619+0000] {standard_task_runner.py:91} INFO - Job 6: Subtask extract_csv
+[2026-06-30T18:30:38.742+0000] {task_command.py:426} INFO - Running <TaskInstance: etl_food_42.extract_csv scheduled__2026-06-29T00:00:00+00:00 [running]> on host d38757cd525d
+[2026-06-30T18:30:38.930+0000] {taskinstance.py:2644} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='roll_42' AIRFLOW_CTX_DAG_ID='etl_food_42' AIRFLOW_CTX_TASK_ID='extract_csv' AIRFLOW_CTX_EXECUTION_DATE='2026-06-29T00:00:00+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='scheduled__2026-06-29T00:00:00+00:00'
+[2026-06-30T18:30:38.931+0000] {taskinstance.py:430} INFO - ::endgroup::
+[2026-06-30T18:30:38.942+0000] {etl_food_42.py:36} INFO - Extracted 25 rows from CSV
+[2026-06-30T18:30:39.001+0000] {python.py:237} INFO - Done. Returned value was: Extracted 25 rows
+[2026-06-30T18:30:39.001+0000] {taskinstance.py:441} INFO - ::group::Post task execution logs
+[2026-06-30T18:30:39.054+0000] {taskinstance.py:1205} INFO - Marking task as SUCCESS. dag_id=etl_food_42, task_id=extract_csv, execution_date=20260629T000000, start_date=20260630T183038, end_date=20260630T183039
+[2026-06-30T18:30:39.071+0000] {local_task_job_runner.py:240} INFO - Task exited with return code 0
+[2026-06-30T18:30:39.117+0000] {taskinstance.py:3482} INFO - 1 downstream tasks scheduled from follow-on schedule check
+[2026-06-30T18:30:39.122+0000] {local_task_job_runner.py:222} INFO - ::endgroup::

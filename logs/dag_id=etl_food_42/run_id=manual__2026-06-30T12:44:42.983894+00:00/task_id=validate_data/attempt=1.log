@@ -1,0 +1,21 @@
+[2026-06-30T12:44:46.892+0000] {local_task_job_runner.py:120} INFO - ::group::Pre task execution logs
+[2026-06-30T12:44:46.938+0000] {taskinstance.py:2073} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: etl_food_42.validate_data manual__2026-06-30T12:44:42.983894+00:00 [queued]>
+[2026-06-30T12:44:46.947+0000] {taskinstance.py:2073} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: etl_food_42.validate_data manual__2026-06-30T12:44:42.983894+00:00 [queued]>
+[2026-06-30T12:44:46.947+0000] {taskinstance.py:2303} INFO - Starting attempt 1 of 2
+[2026-06-30T12:44:46.962+0000] {taskinstance.py:2327} INFO - Executing <Task(PythonOperator): validate_data> on 2026-06-30 12:44:42.983894+00:00
+[2026-06-30T12:44:46.974+0000] {warnings.py:110} WARNING - /home/***/.local/lib/python3.12/site-packages/***/task/task_runner/standard_task_runner.py:61: DeprecationWarning: This process (pid=1116) is multi-threaded, use of fork() may lead to deadlocks in the child.
+  pid = os.fork()
+
+[2026-06-30T12:44:46.975+0000] {standard_task_runner.py:63} INFO - Started process 1121 to run task
+[2026-06-30T12:44:46.975+0000] {standard_task_runner.py:90} INFO - Running: ['***', 'tasks', 'run', 'etl_food_42', 'validate_data', 'manual__2026-06-30T12:44:42.983894+00:00', '--job-id', '55', '--raw', '--subdir', 'DAGS_FOLDER/etl_food_42.py', '--cfg-path', '/tmp/tmpfqvig8zp']
+[2026-06-30T12:44:46.977+0000] {standard_task_runner.py:91} INFO - Job 55: Subtask validate_data
+[2026-06-30T12:44:47.100+0000] {task_command.py:426} INFO - Running <TaskInstance: etl_food_42.validate_data manual__2026-06-30T12:44:42.983894+00:00 [running]> on host 7fad74dde5ec
+[2026-06-30T12:44:47.292+0000] {taskinstance.py:2644} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='roll_42' AIRFLOW_CTX_DAG_ID='etl_food_42' AIRFLOW_CTX_TASK_ID='validate_data' AIRFLOW_CTX_EXECUTION_DATE='2026-06-30T12:44:42.983894+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='manual__2026-06-30T12:44:42.983894+00:00'
+[2026-06-30T12:44:47.293+0000] {taskinstance.py:430} INFO - ::endgroup::
+[2026-06-30T12:44:47.420+0000] {etl_food_42.py:77} INFO - Validation complete. Fixed 2 issues
+[2026-06-30T12:44:47.421+0000] {python.py:237} INFO - Done. Returned value was: Validated data, fixed 2 issues
+[2026-06-30T12:44:47.421+0000] {taskinstance.py:441} INFO - ::group::Post task execution logs
+[2026-06-30T12:44:47.490+0000] {taskinstance.py:1205} INFO - Marking task as SUCCESS. dag_id=etl_food_42, task_id=validate_data, execution_date=20260630T124442, start_date=20260630T124446, end_date=20260630T124447
+[2026-06-30T12:44:47.509+0000] {local_task_job_runner.py:240} INFO - Task exited with return code 0
+[2026-06-30T12:44:47.562+0000] {taskinstance.py:3482} INFO - 1 downstream tasks scheduled from follow-on schedule check
+[2026-06-30T12:44:47.565+0000] {local_task_job_runner.py:222} INFO - ::endgroup::

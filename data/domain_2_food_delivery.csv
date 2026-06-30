@@ -1,0 +1,26 @@
+order_id,customer_id,restaurant_id,restaurant_name,item_name,category,quantity,item_price,order_date,order_time,delivery_time_mins,distance_km,status,payment_mode,city
+FD001,C001,R101,Burger King,Whopper Burger,Fast Food,2,199,2024-01-15,12:30,35,3.2,Delivered,UPI,Mumbai
+FD002,C002,R102,Pizza Hut,Margherita Pizza,Pizza,1,349,2024-01-15,13:00,,4.5,Delivered,Card,Delhi
+FD003,TEST01,R103,Dominos,Peppy Paneer,Pizza,2,299,2024-01-16,19:15,42,5.1,Delivered,Cash,Bengaluru
+FD004,C003,,Biryani House,Chicken Biryani,Biryani,3,180,2024-01-16,20:00,38,2.8,Delivered,UPI,Chennai
+FD005,C004,R104,McDonald's,McAloo Tikki,Fast Food,4,-49,2024-01-17,13:30,28,1.9,Delivered,Card,Hyderabad
+FD006,C005,R105,Subway,Veggie Delight,Sandwich,2,229,2024-01-17,14:00,31,3.7,Cancelled,UPI,Pune
+FD007,C006,R101,Burger King,Chicken Fries,Fast Food,,149,2024-01-18,19:45,25,2.1,Delivered,Cash,Mumbai
+FD008,C007,R106,Paradise Biryani,Mutton Biryani,Biryani,2,320,2024-01-18,20:30,55,6.3,Delivered,UPI,Delhi
+FD009,,R102,Pizza Hut,Farmhouse Pizza,Pizza,1,449,2024-01-19,12:00,40,4.8,Delivered,Card,Bengaluru
+FD010,C008,R107,Saravana Bhavan,Masala Dosa,South Indian,3,120,2024-01-19,08:30,22,1.5,Delivered,UPI,Chennai
+FD011,C009,R103,Dominos,Veg Extravaganza,Pizza,2,399,2024-01-20,20:00,45,5.5,Delivered,Cash,Hyderabad
+FD012,TEST02,R108,KFC,Zinger Burger,Fast Food,3,249,2024-01-20,13:15,30,3.0,Delivered,Card,Pune
+FD013,C010,R104,McDonald's,McSpicy Chicken,Fast Food,1,189,2024-01-21,14:00,27,2.3,Delivered,UPI,Mumbai
+FD014,C011,R109,Haldirams,Pav Bhaji,Street Food,,95,2024-01-21,19:00,20,1.2,Delivered,Cash,Delhi
+FD015,C012,R105,Subway,Italian BMT,Sandwich,2,269,2024-01-22,13:30,33,3.4,Cancelled,Card,Bengaluru
+FD016,,R106,Paradise Biryani,Veg Biryani,Biryani,2,220,2024-01-22,20:00,48,5.8,Delivered,UPI,Chennai
+FD017,C013,R110,Theobroma,Chocolate Cake,Dessert,1,350,2024-01-23,16:00,38,4.1,Delivered,Card,Hyderabad
+FD018,C014,R107,Saravana Bhavan,Idli Sambhar,South Indian,4,80,2024-01-23,08:00,18,1.1,Delivered,UPI,Pune
+FD019,TEST03,R101,Burger King,Veg Whopper,Fast Food,2,179,2024-01-24,13:00,32,3.6,Delivered,Cash,Mumbai
+FD020,C015,R102,Pizza Hut,BBQ Chicken,Pizza,1,499,-10,Delivered,Card,Delhi
+FD021,C016,R108,KFC,Popcorn Chicken,Fast Food,3,199,2024-01-25,14:30,29,2.7,Delivered,UPI,Bengaluru
+FD022,C017,R109,Haldirams,Chole Bhature,Street Food,2,120,2024-01-25,12:00,24,1.8,Delivered,Cash,Chennai
+FD023,C018,R103,Dominos,Cheese Burst,Pizza,,449,2024-01-26,20:30,50,6.0,Delivered,Card,Hyderabad
+FD024,C019,R110,Theobroma,Brownie,Dessert,3,180,2024-01-26,17:00,35,3.9,Cancelled,UPI,Pune
+FD025,C020,R104,McDonald's,Happy Meal,Fast Food,2,219,2024-01-27,13:00,26,2.0,Delivered,Cash,Mumbai

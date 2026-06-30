@@ -1,0 +1,318 @@
+[2026-06-30T12:12:31.735+0000] {local_task_job_runner.py:120} INFO - ::group::Pre task execution logs
+[2026-06-30T12:12:31.775+0000] {taskinstance.py:2073} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: etl_food_42.validate_data scheduled__2026-06-29T00:00:00+00:00 [queued]>
+[2026-06-30T12:12:31.780+0000] {taskinstance.py:2073} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: etl_food_42.validate_data scheduled__2026-06-29T00:00:00+00:00 [queued]>
+[2026-06-30T12:12:31.780+0000] {taskinstance.py:2303} INFO - Starting attempt 1 of 2
+[2026-06-30T12:12:31.791+0000] {taskinstance.py:2327} INFO - Executing <Task(PythonOperator): validate_data> on 2026-06-29 00:00:00+00:00
+[2026-06-30T12:12:31.800+0000] {warnings.py:110} WARNING - /home/***/.local/lib/python3.12/site-packages/***/task/task_runner/standard_task_runner.py:61: DeprecationWarning: This process (pid=590) is multi-threaded, use of fork() may lead to deadlocks in the child.
+  pid = os.fork()
+
+[2026-06-30T12:12:31.800+0000] {standard_task_runner.py:63} INFO - Started process 594 to run task
+[2026-06-30T12:12:31.801+0000] {standard_task_runner.py:90} INFO - Running: ['***', 'tasks', 'run', 'etl_food_42', 'validate_data', 'scheduled__2026-06-29T00:00:00+00:00', '--job-id', '21', '--raw', '--subdir', 'DAGS_FOLDER/etl_food_42.py', '--cfg-path', '/tmp/tmppxw9s263']
+[2026-06-30T12:12:31.803+0000] {standard_task_runner.py:91} INFO - Job 21: Subtask validate_data
+[2026-06-30T12:12:31.916+0000] {task_command.py:426} INFO - Running <TaskInstance: etl_food_42.validate_data scheduled__2026-06-29T00:00:00+00:00 [running]> on host 7fad74dde5ec
+[2026-06-30T12:12:32.084+0000] {taskinstance.py:2644} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='roll_42' AIRFLOW_CTX_DAG_ID='etl_food_42' AIRFLOW_CTX_TASK_ID='validate_data' AIRFLOW_CTX_EXECUTION_DATE='2026-06-29T00:00:00+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='scheduled__2026-06-29T00:00:00+00:00'
+[2026-06-30T12:12:32.085+0000] {taskinstance.py:430} INFO - ::endgroup::
+[2026-06-30T12:12:32.135+0000] {taskinstance.py:441} INFO - ::group::Post task execution logs
+[2026-06-30T12:12:32.136+0000] {taskinstance.py:2890} ERROR - Task failed with exception
+Traceback (most recent call last):
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/models/taskinstance.py", line 465, in _execute_task
+    result = _execute_callable(context=context, **execute_callable_kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/models/taskinstance.py", line 432, in _execute_callable
+    return execute_callable(context=context, **execute_callable_kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/models/baseoperator.py", line 400, in wrapper
+    return func(self, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/operators/python.py", line 235, in execute
+    return_value = self.execute_callable()
+                   ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/operators/python.py", line 252, in execute_callable
+    return self.python_callable(*self.op_args, **self.op_kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/airflow/dags/etl_food_42.py", line 50, in validate_data
+    df['delivery_time_mins'] = df['delivery_time_mins'].apply(
+                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/pandas/core/series.py", line 4764, in apply
+    ).apply()
+      ^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/pandas/core/apply.py", line 1209, in apply
+    return self.apply_standard()
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/pandas/core/apply.py", line 1289, in apply_standard
+    mapped = obj._map_values(
+             ^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/pandas/core/base.py", line 921, in _map_values
+    return algorithms.map_array(arr, mapper, na_action=na_action, convert=convert)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/pandas/core/algorithms.py", line 1814, in map_array
+    return lib.map_infer(values, mapper, convert=convert)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "lib.pyx", line 2926, in pandas._libs.lib.map_infer
+  File "/opt/airflow/dags/etl_food_42.py", line 51, in <lambda>
+    lambda x: df['delivery_time_mins'].mean() if x < 0 else x
+                                                 ^^^^^
+TypeError: '<' not supported between instances of 'str' and 'int'
+[2026-06-30T12:12:32.166+0000] {taskinstance.py:1205} INFO - Marking task as UP_FOR_RETRY. dag_id=etl_food_42, task_id=validate_data, execution_date=20260629T000000, start_date=20260630T121231, end_date=20260630T121232
+[2026-06-30T12:12:32.176+0000] {standard_task_runner.py:110} ERROR - Failed to execute job 21 for task validate_data ('<' not supported between instances of 'str' and 'int'; 594)
+[2026-06-30T12:12:32.214+0000] {local_task_job_runner.py:240} INFO - Task exited with return code 1
+[2026-06-30T12:12:32.258+0000] {taskinstance.py:3482} INFO - 0 downstream tasks scheduled from follow-on schedule check
+[2026-06-30T12:12:32.260+0000] {local_task_job_runner.py:222} INFO - ::endgroup::
+[2026-06-30T12:26:57.038+0000] {local_task_job_runner.py:120} INFO - ::group::Pre task execution logs
+[2026-06-30T12:26:57.089+0000] {taskinstance.py:2073} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: etl_food_42.validate_data scheduled__2026-06-29T00:00:00+00:00 [queued]>
+[2026-06-30T12:26:57.097+0000] {taskinstance.py:2073} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: etl_food_42.validate_data scheduled__2026-06-29T00:00:00+00:00 [queued]>
+[2026-06-30T12:26:57.098+0000] {taskinstance.py:2303} INFO - Starting attempt 1 of 3
+[2026-06-30T12:26:57.114+0000] {taskinstance.py:2327} INFO - Executing <Task(PythonOperator): validate_data> on 2026-06-29 00:00:00+00:00
+[2026-06-30T12:26:57.126+0000] {warnings.py:110} WARNING - /home/***/.local/lib/python3.12/site-packages/***/task/task_runner/standard_task_runner.py:61: DeprecationWarning: This process (pid=818) is multi-threaded, use of fork() may lead to deadlocks in the child.
+  pid = os.fork()
+
+[2026-06-30T12:26:57.127+0000] {standard_task_runner.py:63} INFO - Started process 822 to run task
+[2026-06-30T12:26:57.127+0000] {standard_task_runner.py:90} INFO - Running: ['***', 'tasks', 'run', 'etl_food_42', 'validate_data', 'scheduled__2026-06-29T00:00:00+00:00', '--job-id', '34', '--raw', '--subdir', 'DAGS_FOLDER/etl_food_42.py', '--cfg-path', '/tmp/tmpucansiep']
+[2026-06-30T12:26:57.129+0000] {standard_task_runner.py:91} INFO - Job 34: Subtask validate_data
+[2026-06-30T12:26:57.255+0000] {task_command.py:426} INFO - Running <TaskInstance: etl_food_42.validate_data scheduled__2026-06-29T00:00:00+00:00 [running]> on host 7fad74dde5ec
+[2026-06-30T12:26:57.448+0000] {taskinstance.py:2644} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='roll_42' AIRFLOW_CTX_DAG_ID='etl_food_42' AIRFLOW_CTX_TASK_ID='validate_data' AIRFLOW_CTX_EXECUTION_DATE='2026-06-29T00:00:00+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='scheduled__2026-06-29T00:00:00+00:00'
+[2026-06-30T12:26:57.451+0000] {taskinstance.py:430} INFO - ::endgroup::
+[2026-06-30T12:26:57.510+0000] {etl_food_42.py:62} INFO - Validating 25 rows
+[2026-06-30T12:26:57.512+0000] {etl_food_42.py:70} WARNING - Fixed 1 missing restaurant_ids
+[2026-06-30T12:26:57.513+0000] {etl_food_42.py:77} WARNING - Fixed 1 negative prices
+[2026-06-30T12:26:57.514+0000] {taskinstance.py:441} INFO - ::group::Post task execution logs
+[2026-06-30T12:26:57.514+0000] {taskinstance.py:2890} ERROR - Task failed with exception
+Traceback (most recent call last):
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/models/taskinstance.py", line 465, in _execute_task
+    result = _execute_callable(context=context, **execute_callable_kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/models/taskinstance.py", line 432, in _execute_callable
+    return execute_callable(context=context, **execute_callable_kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/models/baseoperator.py", line 400, in wrapper
+    return func(self, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/operators/python.py", line 235, in execute
+    return_value = self.execute_callable()
+                   ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/operators/python.py", line 252, in execute_callable
+    return self.python_callable(*self.op_args, **self.op_kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/airflow/dags/etl_food_42.py", line 80, in validate_data
+    neg_delivery = df[df['delivery_time_mins'] < 0].shape[0]
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/pandas/core/ops/common.py", line 76, in new_method
+    return method(self, other)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/pandas/core/arraylike.py", line 48, in __lt__
+    return self._cmp_method(other, operator.lt)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/pandas/core/series.py", line 5803, in _cmp_method
+    res_values = ops.comparison_op(lvalues, rvalues, op)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/pandas/core/ops/array_ops.py", line 346, in comparison_op
+    res_values = comp_method_OBJECT_ARRAY(op, lvalues, rvalues)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/pandas/core/ops/array_ops.py", line 131, in comp_method_OBJECT_ARRAY
+    result = libops.scalar_compare(x.ravel(), y, op)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "ops.pyx", line 107, in pandas._libs.ops.scalar_compare
+TypeError: '<' not supported between instances of 'str' and 'int'
+[2026-06-30T12:26:57.556+0000] {taskinstance.py:1205} INFO - Marking task as UP_FOR_RETRY. dag_id=etl_food_42, task_id=validate_data, execution_date=20260629T000000, start_date=20260630T122657, end_date=20260630T122657
+[2026-06-30T12:26:57.569+0000] {standard_task_runner.py:110} ERROR - Failed to execute job 34 for task validate_data ('<' not supported between instances of 'str' and 'int'; 822)
+[2026-06-30T12:26:57.622+0000] {local_task_job_runner.py:240} INFO - Task exited with return code 1
+[2026-06-30T12:26:57.670+0000] {taskinstance.py:3482} INFO - 0 downstream tasks scheduled from follow-on schedule check
+[2026-06-30T12:26:57.673+0000] {local_task_job_runner.py:222} INFO - ::endgroup::
+[2026-06-30T12:35:23.268+0000] {local_task_job_runner.py:120} INFO - ::group::Pre task execution logs
+[2026-06-30T12:35:23.307+0000] {taskinstance.py:2073} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: etl_food_42.validate_data scheduled__2026-06-29T00:00:00+00:00 [queued]>
+[2026-06-30T12:35:23.313+0000] {taskinstance.py:2073} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: etl_food_42.validate_data scheduled__2026-06-29T00:00:00+00:00 [queued]>
+[2026-06-30T12:35:23.313+0000] {taskinstance.py:2303} INFO - Starting attempt 1 of 3
+[2026-06-30T12:35:23.325+0000] {taskinstance.py:2327} INFO - Executing <Task(PythonOperator): validate_data> on 2026-06-29 00:00:00+00:00
+[2026-06-30T12:35:23.331+0000] {warnings.py:110} WARNING - /home/***/.local/lib/python3.12/site-packages/***/task/task_runner/standard_task_runner.py:61: DeprecationWarning: This process (pid=955) is multi-threaded, use of fork() may lead to deadlocks in the child.
+  pid = os.fork()
+
+[2026-06-30T12:35:23.332+0000] {standard_task_runner.py:63} INFO - Started process 959 to run task
+[2026-06-30T12:35:23.333+0000] {standard_task_runner.py:90} INFO - Running: ['***', 'tasks', 'run', 'etl_food_42', 'validate_data', 'scheduled__2026-06-29T00:00:00+00:00', '--job-id', '43', '--raw', '--subdir', 'DAGS_FOLDER/etl_food_42.py', '--cfg-path', '/tmp/tmp6ebo835j']
+[2026-06-30T12:35:23.335+0000] {standard_task_runner.py:91} INFO - Job 43: Subtask validate_data
+[2026-06-30T12:35:23.442+0000] {task_command.py:426} INFO - Running <TaskInstance: etl_food_42.validate_data scheduled__2026-06-29T00:00:00+00:00 [running]> on host 7fad74dde5ec
+[2026-06-30T12:35:23.594+0000] {taskinstance.py:2644} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='roll_42' AIRFLOW_CTX_DAG_ID='etl_food_42' AIRFLOW_CTX_TASK_ID='validate_data' AIRFLOW_CTX_EXECUTION_DATE='2026-06-29T00:00:00+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='scheduled__2026-06-29T00:00:00+00:00'
+[2026-06-30T12:35:23.596+0000] {taskinstance.py:430} INFO - ::endgroup::
+[2026-06-30T12:35:23.637+0000] {taskinstance.py:441} INFO - ::group::Post task execution logs
+[2026-06-30T12:35:23.637+0000] {taskinstance.py:2890} ERROR - Task failed with exception
+Traceback (most recent call last):
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/models/taskinstance.py", line 465, in _execute_task
+    result = _execute_callable(context=context, **execute_callable_kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/models/taskinstance.py", line 432, in _execute_callable
+    return execute_callable(context=context, **execute_callable_kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/models/baseoperator.py", line 400, in wrapper
+    return func(self, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/operators/python.py", line 235, in execute
+    return_value = self.execute_callable()
+                   ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/operators/python.py", line 252, in execute_callable
+    return self.python_callable(*self.op_args, **self.op_kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/airflow/dags/etl_food_42.py", line 50, in validate_data
+    neg_delivery = df[df['delivery_time_mins'] < 0].shape[0]
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/pandas/core/ops/common.py", line 76, in new_method
+    return method(self, other)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/pandas/core/arraylike.py", line 48, in __lt__
+    return self._cmp_method(other, operator.lt)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/pandas/core/series.py", line 5803, in _cmp_method
+    res_values = ops.comparison_op(lvalues, rvalues, op)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/pandas/core/ops/array_ops.py", line 346, in comparison_op
+    res_values = comp_method_OBJECT_ARRAY(op, lvalues, rvalues)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/pandas/core/ops/array_ops.py", line 131, in comp_method_OBJECT_ARRAY
+    result = libops.scalar_compare(x.ravel(), y, op)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "ops.pyx", line 107, in pandas._libs.ops.scalar_compare
+TypeError: '<' not supported between instances of 'str' and 'int'
+[2026-06-30T12:35:23.665+0000] {taskinstance.py:1205} INFO - Marking task as UP_FOR_RETRY. dag_id=etl_food_42, task_id=validate_data, execution_date=20260629T000000, start_date=20260630T123523, end_date=20260630T123523
+[2026-06-30T12:35:23.678+0000] {standard_task_runner.py:110} ERROR - Failed to execute job 43 for task validate_data ('<' not supported between instances of 'str' and 'int'; 959)
+[2026-06-30T12:35:23.706+0000] {local_task_job_runner.py:240} INFO - Task exited with return code 1
+[2026-06-30T12:35:23.749+0000] {taskinstance.py:3482} INFO - 0 downstream tasks scheduled from follow-on schedule check
+[2026-06-30T12:35:23.752+0000] {local_task_job_runner.py:222} INFO - ::endgroup::
+[2026-06-30T12:36:45.999+0000] {local_task_job_runner.py:120} INFO - ::group::Pre task execution logs
+[2026-06-30T12:36:46.036+0000] {taskinstance.py:2073} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: etl_food_42.validate_data scheduled__2026-06-29T00:00:00+00:00 [queued]>
+[2026-06-30T12:36:46.044+0000] {taskinstance.py:2073} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: etl_food_42.validate_data scheduled__2026-06-29T00:00:00+00:00 [queued]>
+[2026-06-30T12:36:46.044+0000] {taskinstance.py:2303} INFO - Starting attempt 1 of 3
+[2026-06-30T12:36:46.059+0000] {taskinstance.py:2327} INFO - Executing <Task(PythonOperator): validate_data> on 2026-06-29 00:00:00+00:00
+[2026-06-30T12:36:46.066+0000] {warnings.py:110} WARNING - /home/***/.local/lib/python3.12/site-packages/***/task/task_runner/standard_task_runner.py:61: DeprecationWarning: This process (pid=978) is multi-threaded, use of fork() may lead to deadlocks in the child.
+  pid = os.fork()
+
+[2026-06-30T12:36:46.067+0000] {standard_task_runner.py:63} INFO - Started process 982 to run task
+[2026-06-30T12:36:46.068+0000] {standard_task_runner.py:90} INFO - Running: ['***', 'tasks', 'run', 'etl_food_42', 'validate_data', 'scheduled__2026-06-29T00:00:00+00:00', '--job-id', '46', '--raw', '--subdir', 'DAGS_FOLDER/etl_food_42.py', '--cfg-path', '/tmp/tmp_vq2h2fm']
+[2026-06-30T12:36:46.069+0000] {standard_task_runner.py:91} INFO - Job 46: Subtask validate_data
+[2026-06-30T12:36:46.186+0000] {task_command.py:426} INFO - Running <TaskInstance: etl_food_42.validate_data scheduled__2026-06-29T00:00:00+00:00 [running]> on host 7fad74dde5ec
+[2026-06-30T12:36:46.340+0000] {taskinstance.py:2644} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='roll_42' AIRFLOW_CTX_DAG_ID='etl_food_42' AIRFLOW_CTX_TASK_ID='validate_data' AIRFLOW_CTX_EXECUTION_DATE='2026-06-29T00:00:00+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='scheduled__2026-06-29T00:00:00+00:00'
+[2026-06-30T12:36:46.342+0000] {taskinstance.py:430} INFO - ::endgroup::
+[2026-06-30T12:36:46.384+0000] {taskinstance.py:441} INFO - ::group::Post task execution logs
+[2026-06-30T12:36:46.385+0000] {taskinstance.py:2890} ERROR - Task failed with exception
+Traceback (most recent call last):
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/models/taskinstance.py", line 465, in _execute_task
+    result = _execute_callable(context=context, **execute_callable_kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/models/taskinstance.py", line 432, in _execute_callable
+    return execute_callable(context=context, **execute_callable_kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/models/baseoperator.py", line 400, in wrapper
+    return func(self, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/operators/python.py", line 235, in execute
+    return_value = self.execute_callable()
+                   ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/operators/python.py", line 252, in execute_callable
+    return self.python_callable(*self.op_args, **self.op_kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/airflow/dags/etl_food_42.py", line 50, in validate_data
+    neg_delivery = df[df['delivery_time_mins'] < 0].shape[0]
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/pandas/core/ops/common.py", line 76, in new_method
+    return method(self, other)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/pandas/core/arraylike.py", line 48, in __lt__
+    return self._cmp_method(other, operator.lt)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/pandas/core/series.py", line 5803, in _cmp_method
+    res_values = ops.comparison_op(lvalues, rvalues, op)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/pandas/core/ops/array_ops.py", line 346, in comparison_op
+    res_values = comp_method_OBJECT_ARRAY(op, lvalues, rvalues)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/pandas/core/ops/array_ops.py", line 131, in comp_method_OBJECT_ARRAY
+    result = libops.scalar_compare(x.ravel(), y, op)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "ops.pyx", line 107, in pandas._libs.ops.scalar_compare
+TypeError: '<' not supported between instances of 'str' and 'int'
+[2026-06-30T12:36:46.419+0000] {taskinstance.py:1205} INFO - Marking task as UP_FOR_RETRY. dag_id=etl_food_42, task_id=validate_data, execution_date=20260629T000000, start_date=20260630T123646, end_date=20260630T123646
+[2026-06-30T12:36:46.435+0000] {standard_task_runner.py:110} ERROR - Failed to execute job 46 for task validate_data ('<' not supported between instances of 'str' and 'int'; 982)
+[2026-06-30T12:36:46.480+0000] {local_task_job_runner.py:240} INFO - Task exited with return code 1
+[2026-06-30T12:36:46.522+0000] {taskinstance.py:3482} INFO - 0 downstream tasks scheduled from follow-on schedule check
+[2026-06-30T12:36:46.523+0000] {local_task_job_runner.py:222} INFO - ::endgroup::
+[2026-06-30T12:44:46.818+0000] {local_task_job_runner.py:120} INFO - ::group::Pre task execution logs
+[2026-06-30T12:44:46.855+0000] {taskinstance.py:2073} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: etl_food_42.validate_data scheduled__2026-06-29T00:00:00+00:00 [queued]>
+[2026-06-30T12:44:46.863+0000] {taskinstance.py:2073} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: etl_food_42.validate_data scheduled__2026-06-29T00:00:00+00:00 [queued]>
+[2026-06-30T12:44:46.864+0000] {taskinstance.py:2303} INFO - Starting attempt 1 of 2
+[2026-06-30T12:44:46.877+0000] {taskinstance.py:2327} INFO - Executing <Task(PythonOperator): validate_data> on 2026-06-29 00:00:00+00:00
+[2026-06-30T12:44:46.885+0000] {warnings.py:110} WARNING - /home/***/.local/lib/python3.12/site-packages/***/task/task_runner/standard_task_runner.py:61: DeprecationWarning: This process (pid=1117) is multi-threaded, use of fork() may lead to deadlocks in the child.
+  pid = os.fork()
+
+[2026-06-30T12:44:46.886+0000] {standard_task_runner.py:63} INFO - Started process 1120 to run task
+[2026-06-30T12:44:46.887+0000] {standard_task_runner.py:90} INFO - Running: ['***', 'tasks', 'run', 'etl_food_42', 'validate_data', 'scheduled__2026-06-29T00:00:00+00:00', '--job-id', '54', '--raw', '--subdir', 'DAGS_FOLDER/etl_food_42.py', '--cfg-path', '/tmp/tmpua_pprma']
+[2026-06-30T12:44:46.889+0000] {standard_task_runner.py:91} INFO - Job 54: Subtask validate_data
+[2026-06-30T12:44:47.011+0000] {task_command.py:426} INFO - Running <TaskInstance: etl_food_42.validate_data scheduled__2026-06-29T00:00:00+00:00 [running]> on host 7fad74dde5ec
+[2026-06-30T12:44:47.195+0000] {taskinstance.py:2644} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='roll_42' AIRFLOW_CTX_DAG_ID='etl_food_42' AIRFLOW_CTX_TASK_ID='validate_data' AIRFLOW_CTX_EXECUTION_DATE='2026-06-29T00:00:00+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='scheduled__2026-06-29T00:00:00+00:00'
+[2026-06-30T12:44:47.196+0000] {taskinstance.py:430} INFO - ::endgroup::
+[2026-06-30T12:44:47.318+0000] {etl_food_42.py:77} INFO - Validation complete. Fixed 2 issues
+[2026-06-30T12:44:47.319+0000] {python.py:237} INFO - Done. Returned value was: Validated data, fixed 2 issues
+[2026-06-30T12:44:47.319+0000] {taskinstance.py:441} INFO - ::group::Post task execution logs
+[2026-06-30T12:44:47.398+0000] {taskinstance.py:1205} INFO - Marking task as SUCCESS. dag_id=etl_food_42, task_id=validate_data, execution_date=20260629T000000, start_date=20260630T124446, end_date=20260630T124447
+[2026-06-30T12:44:47.420+0000] {local_task_job_runner.py:240} INFO - Task exited with return code 0
+[2026-06-30T12:44:47.467+0000] {taskinstance.py:3482} INFO - 1 downstream tasks scheduled from follow-on schedule check
+[2026-06-30T12:44:47.470+0000] {local_task_job_runner.py:222} INFO - ::endgroup::
+[2026-06-30T16:49:31.931+0000] {local_task_job_runner.py:120} INFO - ::group::Pre task execution logs
+[2026-06-30T16:49:32.022+0000] {taskinstance.py:2073} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: etl_food_42.validate_data scheduled__2026-06-29T00:00:00+00:00 [queued]>
+[2026-06-30T16:49:32.044+0000] {taskinstance.py:2073} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: etl_food_42.validate_data scheduled__2026-06-29T00:00:00+00:00 [queued]>
+[2026-06-30T16:49:32.045+0000] {taskinstance.py:2303} INFO - Starting attempt 1 of 2
+[2026-06-30T16:49:32.072+0000] {taskinstance.py:2327} INFO - Executing <Task(PythonOperator): validate_data> on 2026-06-29 00:00:00+00:00
+[2026-06-30T16:49:32.088+0000] {warnings.py:110} WARNING - /home/***/.local/lib/python3.12/site-packages/***/task/task_runner/standard_task_runner.py:61: DeprecationWarning: This process (pid=165) is multi-threaded, use of fork() may lead to deadlocks in the child.
+  pid = os.fork()
+
+[2026-06-30T16:49:32.090+0000] {standard_task_runner.py:63} INFO - Started process 170 to run task
+[2026-06-30T16:49:32.091+0000] {standard_task_runner.py:90} INFO - Running: ['***', 'tasks', 'run', 'etl_food_42', 'validate_data', 'scheduled__2026-06-29T00:00:00+00:00', '--job-id', '6', '--raw', '--subdir', 'DAGS_FOLDER/etl_food_42.py', '--cfg-path', '/tmp/tmp550sojx0']
+[2026-06-30T16:49:32.094+0000] {standard_task_runner.py:91} INFO - Job 6: Subtask validate_data
+[2026-06-30T16:49:32.301+0000] {task_command.py:426} INFO - Running <TaskInstance: etl_food_42.validate_data scheduled__2026-06-29T00:00:00+00:00 [running]> on host e649e1f8bb0a
+[2026-06-30T16:49:32.571+0000] {taskinstance.py:2644} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='roll_42' AIRFLOW_CTX_DAG_ID='etl_food_42' AIRFLOW_CTX_TASK_ID='validate_data' AIRFLOW_CTX_EXECUTION_DATE='2026-06-29T00:00:00+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='scheduled__2026-06-29T00:00:00+00:00'
+[2026-06-30T16:49:32.574+0000] {taskinstance.py:430} INFO - ::endgroup::
+[2026-06-30T16:49:32.814+0000] {etl_food_42.py:77} INFO - Validation complete. Fixed 2 issues
+[2026-06-30T16:49:32.815+0000] {python.py:237} INFO - Done. Returned value was: Validated data, fixed 2 issues
+[2026-06-30T16:49:32.815+0000] {taskinstance.py:441} INFO - ::group::Post task execution logs
+[2026-06-30T16:49:32.931+0000] {taskinstance.py:1205} INFO - Marking task as SUCCESS. dag_id=etl_food_42, task_id=validate_data, execution_date=20260629T000000, start_date=20260630T164932, end_date=20260630T164932
+[2026-06-30T16:49:32.986+0000] {local_task_job_runner.py:240} INFO - Task exited with return code 0
+[2026-06-30T16:49:33.081+0000] {taskinstance.py:3482} INFO - 1 downstream tasks scheduled from follow-on schedule check
+[2026-06-30T16:49:33.088+0000] {local_task_job_runner.py:222} INFO - ::endgroup::
+[2026-06-30T16:56:58.220+0000] {local_task_job_runner.py:120} INFO - ::group::Pre task execution logs
+[2026-06-30T16:56:58.323+0000] {taskinstance.py:2073} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: etl_food_42.validate_data scheduled__2026-06-29T00:00:00+00:00 [queued]>
+[2026-06-30T16:56:58.343+0000] {taskinstance.py:2073} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: etl_food_42.validate_data scheduled__2026-06-29T00:00:00+00:00 [queued]>
+[2026-06-30T16:56:58.344+0000] {taskinstance.py:2303} INFO - Starting attempt 1 of 2
+[2026-06-30T16:56:58.369+0000] {taskinstance.py:2327} INFO - Executing <Task(PythonOperator): validate_data> on 2026-06-29 00:00:00+00:00
+[2026-06-30T16:56:58.382+0000] {warnings.py:110} WARNING - /home/***/.local/lib/python3.12/site-packages/***/task/task_runner/standard_task_runner.py:61: DeprecationWarning: This process (pid=294) is multi-threaded, use of fork() may lead to deadlocks in the child.
+  pid = os.fork()
+
+[2026-06-30T16:56:58.384+0000] {standard_task_runner.py:63} INFO - Started process 298 to run task
+[2026-06-30T16:56:58.384+0000] {standard_task_runner.py:90} INFO - Running: ['***', 'tasks', 'run', 'etl_food_42', 'validate_data', 'scheduled__2026-06-29T00:00:00+00:00', '--job-id', '16', '--raw', '--subdir', 'DAGS_FOLDER/etl_food_42.py', '--cfg-path', '/tmp/tmpkfbc7zqg']
+[2026-06-30T16:56:58.387+0000] {standard_task_runner.py:91} INFO - Job 16: Subtask validate_data
+[2026-06-30T16:56:58.650+0000] {task_command.py:426} INFO - Running <TaskInstance: etl_food_42.validate_data scheduled__2026-06-29T00:00:00+00:00 [running]> on host e649e1f8bb0a
+[2026-06-30T16:56:59.030+0000] {taskinstance.py:2644} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='roll_42' AIRFLOW_CTX_DAG_ID='etl_food_42' AIRFLOW_CTX_TASK_ID='validate_data' AIRFLOW_CTX_EXECUTION_DATE='2026-06-29T00:00:00+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='scheduled__2026-06-29T00:00:00+00:00'
+[2026-06-30T16:56:59.033+0000] {taskinstance.py:430} INFO - ::endgroup::
+[2026-06-30T16:56:59.306+0000] {etl_food_42.py:77} INFO - Validation complete. Fixed 2 issues
+[2026-06-30T16:56:59.308+0000] {python.py:237} INFO - Done. Returned value was: Validated data, fixed 2 issues
+[2026-06-30T16:56:59.308+0000] {taskinstance.py:441} INFO - ::group::Post task execution logs
+[2026-06-30T16:56:59.460+0000] {taskinstance.py:1205} INFO - Marking task as SUCCESS. dag_id=etl_food_42, task_id=validate_data, execution_date=20260629T000000, start_date=20260630T165658, end_date=20260630T165659
+[2026-06-30T16:56:59.525+0000] {local_task_job_runner.py:240} INFO - Task exited with return code 0
+[2026-06-30T16:56:59.628+0000] {taskinstance.py:3482} INFO - 0 downstream tasks scheduled from follow-on schedule check
+[2026-06-30T16:56:59.633+0000] {local_task_job_runner.py:222} INFO - ::endgroup::
+[2026-06-30T18:30:40.664+0000] {local_task_job_runner.py:120} INFO - ::group::Pre task execution logs
+[2026-06-30T18:30:40.721+0000] {taskinstance.py:2073} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: etl_food_42.validate_data scheduled__2026-06-29T00:00:00+00:00 [queued]>
+[2026-06-30T18:30:40.732+0000] {taskinstance.py:2073} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: etl_food_42.validate_data scheduled__2026-06-29T00:00:00+00:00 [queued]>
+[2026-06-30T18:30:40.732+0000] {taskinstance.py:2303} INFO - Starting attempt 1 of 3
+[2026-06-30T18:30:40.749+0000] {taskinstance.py:2327} INFO - Executing <Task(PythonOperator): validate_data> on 2026-06-29 00:00:00+00:00
+[2026-06-30T18:30:40.760+0000] {warnings.py:110} WARNING - /home/***/.local/lib/python3.12/site-packages/***/task/task_runner/standard_task_runner.py:61: DeprecationWarning: This process (pid=143) is multi-threaded, use of fork() may lead to deadlocks in the child.
+  pid = os.fork()
+
+[2026-06-30T18:30:40.761+0000] {standard_task_runner.py:63} INFO - Started process 147 to run task
+[2026-06-30T18:30:40.761+0000] {standard_task_runner.py:90} INFO - Running: ['***', 'tasks', 'run', 'etl_food_42', 'validate_data', 'scheduled__2026-06-29T00:00:00+00:00', '--job-id', '8', '--raw', '--subdir', 'DAGS_FOLDER/etl_food_42.py', '--cfg-path', '/tmp/tmpo9h9alt5']
+[2026-06-30T18:30:40.763+0000] {standard_task_runner.py:91} INFO - Job 8: Subtask validate_data
+[2026-06-30T18:30:40.873+0000] {task_command.py:426} INFO - Running <TaskInstance: etl_food_42.validate_data scheduled__2026-06-29T00:00:00+00:00 [running]> on host d38757cd525d
+[2026-06-30T18:30:41.035+0000] {taskinstance.py:2644} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='roll_42' AIRFLOW_CTX_DAG_ID='etl_food_42' AIRFLOW_CTX_TASK_ID='validate_data' AIRFLOW_CTX_EXECUTION_DATE='2026-06-29T00:00:00+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='scheduled__2026-06-29T00:00:00+00:00'
+[2026-06-30T18:30:41.036+0000] {taskinstance.py:430} INFO - ::endgroup::
+[2026-06-30T18:30:41.143+0000] {etl_food_42.py:77} INFO - Validation complete. Fixed 2 issues
+[2026-06-30T18:30:41.143+0000] {python.py:237} INFO - Done. Returned value was: Validated data, fixed 2 issues
+[2026-06-30T18:30:41.143+0000] {taskinstance.py:441} INFO - ::group::Post task execution logs
+[2026-06-30T18:30:41.205+0000] {taskinstance.py:1205} INFO - Marking task as SUCCESS. dag_id=etl_food_42, task_id=validate_data, execution_date=20260629T000000, start_date=20260630T183040, end_date=20260630T183041
+[2026-06-30T18:30:41.255+0000] {local_task_job_runner.py:240} INFO - Task exited with return code 0
+[2026-06-30T18:30:41.307+0000] {taskinstance.py:3482} INFO - 1 downstream tasks scheduled from follow-on schedule check
+[2026-06-30T18:30:41.310+0000] {local_task_job_runner.py:222} INFO - ::endgroup::
